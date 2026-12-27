@@ -58,7 +58,7 @@ Pour entraîner et tester le mini-modèle sur CPU, installer `python -m pip inst
 
 La démo fonctionne sans demander d’accès. Pour reproduire les expériences, vous pouvez télécharger [TORSO-21 auprès des Hamburg Bit-Bots](https://github.com/bit-bots/TORSO_21_dataset) et suivre le [guide de préparation](docs/data.fr.md).
 
-Pour obtenir les données préparées ou les poids de M0, vous pouvez me contacter via [mon profil GitHub](https://github.com/iselinecastel-source). J’étudie chaque demande selon les autorisations de partage des fichiers concernés.
+Pour obtenir les données préparées ou les poids de M0, vous pouvez me contacter via [mon profil GitHub](https://github.com/iselinecastel-source).
 
 ## Explorer le code
 

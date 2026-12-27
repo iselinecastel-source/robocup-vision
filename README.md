@@ -56,7 +56,7 @@ For CPU training and evaluation, install `python -m pip install -r requirements-
 
 The demo requires no access request. To reproduce the experiments, download [TORSO-21 from Hamburg Bit-Bots](https://github.com/bit-bots/TORSO_21_dataset) and follow the [setup guide](docs/data.md).
 
-To request the prepared datasets or M0 weights, contact me through [my GitHub profile](https://github.com/iselinecastel-source). I review each request based on the sharing permissions for the files involved.
+To request the prepared datasets or M0 weights, contact me through [my GitHub profile](https://github.com/iselinecastel-source).
 
 ## Explore the code
 
