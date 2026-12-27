@@ -44,6 +44,10 @@ Sur la caméra haute, les deux modèles retrouvent presque autant de balles. Sur
 
 ## Lancer la démo
 
+Le programme dessine **30 images de terrain de soccer** avec des robots, des balles, des poteaux et des intersections, puis crée leurs annotations. Les positions des robots et des balles varient selon un tirage à graine fixe, ce qui donne les mêmes images à chaque génération. Le lot est entièrement synthétique.
+
+Une copie exacte est ajoutée pour tester le nettoyage. Après détection du doublon, il reste **18 images pour l’entraînement, 6 pour la validation et 6 pour le test**.
+
 Utiliser Python 3.10 ou une version plus récente avec Tkinter. Dans un environnement virtuel, à la racine du dépôt, exécuter les commandes suivantes.
 
 ```bash
@@ -55,7 +59,7 @@ python main.py
 2. Cocher **Préparer le dataset YOLO**. Le contrôle et le nettoyage se cochent automatiquement.
 3. Cliquer sur **Lancer**. Les rapports sont enregistrés dans `results/demo/`.
 
-Pour entraîner et tester le mini-modèle sur CPU, installer `python -m pip install -r requirements-mini.txt`, puis relancer le programme et cocher la quatrième case. La démo utilise des images synthétiques.
+Pour entraîner et tester le mini-modèle sur CPU, installer `python -m pip install -r requirements-mini.txt`, puis relancer le programme et cocher la quatrième case.
 
 ## Accès aux données et aux poids
 

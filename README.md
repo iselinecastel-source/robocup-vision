@@ -44,6 +44,10 @@ Both models found nearly the same number of balls on the upper camera. On the lo
 
 ## Run the demo
 
+The program draws **30 soccer field images** with robots, balls, goalposts and field intersections, then generates their annotations. Robot and ball positions vary using fixed random seeds, so each generation produces the same synthetic images.
+
+An exact copy is added to test duplicate detection. After deduplication, **18 images go to training, 6 to validation and 6 to testing**.
+
 Use Python 3.10+ with Tkinter. Run the following from the project directory in a virtual environment.
 
 ```bash
@@ -53,7 +57,7 @@ python main.py
 
 Choose **Démo synthétique**, check **Préparer le dataset YOLO** and click **Lancer**. The first three steps run locally without a GPU, an account or a dataset download. The interface is in French. Select English for the HTML reports.
 
-For CPU training and evaluation, install `python -m pip install -r requirements-mini.txt`, reopen the app and check the fourth box. The demo uses synthetic images.
+For CPU training and evaluation, install `python -m pip install -r requirements-mini.txt`, reopen the app and check the fourth box.
 
 ## Data and model access
 
