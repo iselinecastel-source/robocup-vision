@@ -207,7 +207,7 @@ def write_report(run_dir, lang, mini=False):
     if mini:
         page = page.replace(
             "Train 12 382 · Validation 1 543 · 640 px · Batch 8",
-            "Train 18 · Validation 6 · 320 px · Batch 2",
+            "320 px · Batch 2",
         ).replace(
             "04 — YOLO26s",
             "YOLO26s · Démo CPU" if lang == "fr" else "YOLO26s · CPU demo",

@@ -44,33 +44,16 @@ Both models found nearly the same number of balls on the upper camera. On the lo
 
 ## Run the demo
 
-### On real TORSO-21 images
-
-Download and extract the [official real-world test subset](https://data.bit-bots.de/TORSO-21/reality/test.zip). Install the requirements from this repository and pass the extracted directory that contains `images/` and `annotations.yaml`.
+The repository includes **120 annotated images** from the real TORSO-21 test set. Each run draws 30 images uniformly without replacement. Different runs may share some images. The demo checks the labels, excludes exact duplicates, keeps related frames together when splitting the data and trains and tests a small YOLO26s model on CPU.
 
 ```bash
-python -m pip install -r requirements.txt
-python src/torso_demo.py "/path/to/test" --lang en
-```
-
-The script randomly samples **30 sequences** and one annotated image per sequence, using a fixed seed to reproduce the selection. It adds one exact copy to exercise duplicate detection, then runs the audit, cleaning and YOLO export. Open `results/demo_torso21/3.html` to see the resulting split.
-
-### Preview without an image download
-
-The program draws **30 soccer field images** with robots, balls, goalposts and field intersections, then generates their annotations. Robot and ball positions vary using fixed random seeds, so each generation produces the same synthetic images.
-
-An exact copy is added to test duplicate detection. After deduplication, **18 images go to training, 6 to validation and 6 to testing**.
-
-Use Python 3.10+ with Tkinter. Run the following from the project directory in a virtual environment.
-
-```bash
-python -m pip install -r requirements.txt
+python -m pip install -r requirements-mini.txt
 python main.py
 ```
 
-Choose **Démo synthétique**, check **Préparer le dataset YOLO** and click **Lancer**. The first three steps run locally without a GPU, an account or a dataset download. The interface is in French. Select English for the HTML reports.
+Choose **Démo TORSO-21** and click **Lancer**. All four steps are selected by default. Each run writes the sampled filenames and HTML reports to a new folder under `results/demo_torso21/`. The first training run may download the initial YOLO26s weights. You can also run `python src/torso_demo.py --lang en`.
 
-For CPU training and evaluation, install `python -m pip install -r requirements-mini.txt`, reopen the app and check the fourth box.
+Images and annotations by Hamburg Bit-Bots, under the MIT license. [Source project](https://github.com/bit-bots/TORSO_21_dataset) · [License](demo_images/torso21/LICENSE) · [Citation](demo_images/torso21/CITATION.cff)
 
 ## Data and model access
 
@@ -90,14 +73,10 @@ To request access to the full prepared project dataset or to the M0 weights, con
 <details>
 <summary>Run local checks</summary>
 
-From the repository root, run these commands in order. The training check uses mocks. The notebook check validates generated Python syntax without launching Colab.
+From the repository root, run these commands in order. The notebook check validates generated Python syntax without launching Colab.
 
 ```bash
-python src/sample.py
-python tests/check.py
-python tests/check_public.py
-python -c "import main; main.run(0, '', 3, 'en')"
-python tests/check_training.py
+python src/torso_demo.py --prepare-only --lang en
 python tests/check_notebooks.py
 ```
 

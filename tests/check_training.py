@@ -4,14 +4,17 @@ from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 import training.main as m
+from torso_demo import run as demo
 
 
 def check():
     with tempfile.TemporaryDirectory() as tmp:
         base = Path(tmp)
-        dataset = next(
-            (Path(__file__).resolve().parents[1] / "results/demo").glob("yolo_*")
-        )
+        out = demo(output=base, lang="en", stage=3).parent
+        dataset, = out.glob("yolo_*")
+        counts = {split: len(list((dataset / split / "labels").glob("*.txt")))
+                  for split in ("train", "val", "test")}
+        objects = sum(len(file.read_text().splitlines()) for file in dataset.glob("*/labels/*.txt"))
         files = [p for p in dataset.rglob("*") if p.is_file()]
         for i, name in enumerate(m.ARCHIVES):
             with zipfile.ZipFile(base / name, "w") as z:
@@ -25,7 +28,7 @@ def check():
         with patch.object(
             m,
             "validate",
-            lambda path: validate(path, {"train": 18, "val": 6, "test": 6}, 85),
+            lambda path: validate(path, counts, objects),
         ):
             folder = m.unpack(base, base / "content")
         config = folder / "dataset_colab.yaml"

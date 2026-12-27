@@ -1,0 +1,4556 @@
+images:
+  1028-img00627.png:
+    annotations:
+    - in_image: false
+      type: obstacle
+    - in_image: false
+      type: L-Intersection
+    - in_image: false
+      type: robot
+    - in_image: false
+      type: X-Intersection
+    - in_image: false
+      type: goalpost
+    - in_image: false
+      type: T-Intersection
+    - in_image: false
+      type: ball
+  1029-img00424.png:
+    annotations:
+    - in_image: false
+      type: L-Intersection
+    - in_image: false
+      type: robot
+    - in_image: false
+      type: X-Intersection
+    - in_image: false
+      type: goalpost
+    - in_image: false
+      type: T-Intersection
+    - in_image: false
+      type: ball
+  1030-img00275.png:
+    annotations:
+    - in_image: false
+      type: L-Intersection
+    - in_image: false
+      type: robot
+    - in_image: false
+      type: X-Intersection
+    - in_image: false
+      type: goalpost
+    - in_image: false
+      type: T-Intersection
+    - in_image: false
+      type: ball
+  1031-img00880.png:
+    annotations:
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 164
+        - 156
+    - in_image: true
+      type: robot
+      vector:
+      - - 466
+        - 127
+      - - 559
+        - 326
+    - in_image: false
+      type: X-Intersection
+    - in_image: false
+      type: goalpost
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 279
+        - 244
+    - in_image: true
+      type: ball
+      vector:
+      - - 180
+        - 214
+      - - 212
+        - 245
+  1032-img00564.png:
+    annotations:
+    - in_image: false
+      type: L-Intersection
+    - in_image: false
+      type: robot
+    - in_image: false
+      type: X-Intersection
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 119
+        - 116
+      - - 134
+        - 115
+      - - 131
+        - 0
+      - - 117
+        - 0
+    - in_image: false
+      type: T-Intersection
+    - in_image: true
+      type: ball
+      vector:
+      - - 223
+        - 213
+      - - 293
+        - 285
+  1033-img00673.png:
+    annotations:
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 96
+        - 217
+    - in_image: false
+      type: robot
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 346
+        - 347
+    - in_image: false
+      type: goalpost
+    - in_image: true
+      type: ball
+      vector:
+      - - 434
+        - 239
+      - - 481
+        - 285
+    - in_image: false
+      type: T-Intersection
+  1033-img00691.png:
+    annotations:
+    - in_image: false
+      type: L-Intersection
+    - in_image: false
+      type: robot
+    - in_image: false
+      type: X-Intersection
+    - in_image: false
+      type: goalpost
+    - in_image: true
+      type: ball
+      vector:
+      - - 330
+        - 248
+      - - 426
+        - 346
+    - in_image: false
+      type: T-Intersection
+  1035-img00776.png:
+    annotations:
+    - in_image: false
+      type: L-Intersection
+    - in_image: false
+      type: X-Intersection
+    - in_image: false
+      type: robot
+    - in_image: false
+      type: goalpost
+    - in_image: false
+      type: T-Intersection
+    - in_image: false
+      type: ball
+  1035-img00993.png:
+    annotations:
+    - in_image: false
+      type: L-Intersection
+    - in_image: false
+      type: X-Intersection
+    - in_image: false
+      type: robot
+    - in_image: false
+      type: goalpost
+    - in_image: true
+      type: ball
+      vector:
+      - - 135
+        - 263
+      - - 396
+        - 480
+    - in_image: false
+      type: T-Intersection
+  1035-img01052.png:
+    annotations:
+    - in_image: false
+      type: L-Intersection
+    - in_image: false
+      type: X-Intersection
+    - in_image: false
+      type: robot
+    - in_image: false
+      type: goalpost
+    - in_image: true
+      type: ball
+      vector:
+      - - 148
+        - 3
+      - - 374
+        - 230
+    - in_image: false
+      type: T-Intersection
+  1042-image00384.png:
+    annotations:
+    - in_image: false
+      type: L-Intersection
+    - in_image: false
+      type: X-Intersection
+    - in_image: false
+      type: robot
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 617
+        - 53
+      - - 688
+        - 70
+      - - 704
+        - 3
+      - - 629
+        - 1
+    - in_image: true
+      type: ball
+      vector:
+      - - 650
+        - 480
+      - - 890
+        - 713
+    - in_image: false
+      type: T-Intersection
+  1042-image00904.png:
+    annotations:
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 3
+        - 471
+      - - 51
+        - 531
+      - - 41
+        - 582
+      - - 4
+        - 625
+    - in_image: false
+      type: L-Intersection
+    - in_image: false
+      type: X-Intersection
+    - in_image: false
+      type: robot
+    - in_image: true
+      type: ball
+      vector:
+      - - 176
+        - 656
+      - - 399
+        - 720
+    - in_image: false
+      type: T-Intersection
+  1051-image00787.png:
+    annotations:
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 675
+        - 454
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 763
+        - 541
+    - in_image: false
+      type: X-Intersection
+    - in_image: true
+      type: robot
+      vector:
+      - - 707
+        - 430
+      - - 826
+        - 515
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 231
+        - 451
+      - - 266
+        - 456
+      - - 290
+        - 160
+      - - 262
+        - 155
+    - in_image: true
+      type: ball
+      vector:
+      - - 80
+        - 459
+      - - 162
+        - 543
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 584
+        - 454
+  1051-image01058.png:
+    annotations:
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 554
+        - 413
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 667
+        - 498
+    - in_image: false
+      type: X-Intersection
+    - in_image: true
+      type: robot
+      vector:
+      - - 601
+        - 371
+      - - 706
+        - 468
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 56
+        - 480
+      - - 107
+        - 471
+      - - 106
+        - 106
+      - - 70
+        - 101
+    - in_image: false
+      type: ball
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 455
+        - 429
+  1052-image00130.png:
+    annotations:
+    - in_image: false
+      type: L-Intersection
+    - in_image: false
+      type: X-Intersection
+    - in_image: false
+      type: robot
+    - in_image: false
+      type: goalpost
+    - in_image: true
+      type: ball
+      vector:
+      - - 440
+        - 129
+      - - 682
+        - 372
+    - in_image: false
+      type: T-Intersection
+  1052-image00487.png:
+    annotations:
+    - in_image: false
+      type: L-Intersection
+    - in_image: false
+      type: X-Intersection
+    - in_image: false
+      type: robot
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 746
+        - 439
+      - - 796
+        - 453
+      - - 846
+        - 30
+      - - 806
+        - 27
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 58
+        - 423
+      - - 107
+        - 416
+      - - 64
+        - 3
+      - - 12
+        - 3
+    - in_image: false
+      type: ball
+    - in_image: false
+      type: T-Intersection
+  1067-1138.jpg:
+    annotations:
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 1276
+        - 217
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 1134
+        - 202
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 189
+        - 726
+    - in_image: false
+      type: X-Intersection
+    - in_image: false
+      type: robot
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 1293
+        - 213
+      - - 1290
+        - 17
+      - - 1303
+        - 15
+      - - 1312
+        - 212
+    - in_image: true
+      type: ball
+      vector:
+      - - 1408
+        - 276
+      - - 1432
+        - 307
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 833
+        - 266
+  1067-117.jpg:
+    annotations:
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 1351
+        - 502
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 1259
+        - 425
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 395
+        - 219
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 775
+        - 263
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 546
+        - 303
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 1301
+        - 521
+    - in_image: false
+      type: robot
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 1403
+        - 546
+      - - 1435
+        - 505
+      - - 1435
+        - 527
+      - - 1411
+        - 554
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 211
+        - 338
+      - - 174
+        - 1
+      - - 239
+        - 3
+      - - 247
+        - 330
+    - in_image: true
+      type: ball
+      vector:
+      - - 1180
+        - 570
+      - - 1237
+        - 631
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 1082
+        - 332
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 369
+        - 235
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 264
+        - 307
+  1067-119.jpg:
+    annotations:
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 1397
+        - 603
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 1314
+        - 521
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 482
+        - 222
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 876
+        - 320
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 650
+        - 348
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 1357
+        - 638
+    - in_image: false
+      type: robot
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 281
+        - 332
+      - - 271
+        - 3
+      - - 333
+        - 1
+      - - 317
+        - 328
+    - in_image: true
+      type: ball
+      vector:
+      - - 1270
+        - 711
+      - - 1325
+        - 771
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 1154
+        - 414
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 452
+        - 236
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 336
+        - 303
+  1067-1241.jpg:
+    annotations:
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 1384
+        - 771
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 1336
+        - 263
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 694
+        - 281
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 42
+        - 476
+    - in_image: false
+      type: X-Intersection
+    - in_image: false
+      type: robot
+    - in_image: false
+      type: goalpost
+    - in_image: true
+      type: ball
+      vector:
+      - - 333
+        - 349
+      - - 400
+        - 421
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 1413
+        - 349
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 200
+        - 349
+  1067-1243.jpg:
+    annotations:
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 955
+        - 270
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 1176
+        - 701
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 348
+        - 513
+    - in_image: false
+      type: X-Intersection
+    - in_image: false
+      type: robot
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 1377
+        - 537
+      - - 1436
+        - 424
+      - - 1439
+        - 506
+      - - 1409
+        - 559
+    - in_image: true
+      type: ball
+      vector:
+      - - 41
+        - 652
+      - - 105
+        - 733
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 1060
+        - 315
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 1329
+        - 494
+  1067-20.jpg:
+    annotations:
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 33
+        - 670
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 289
+        - 366
+    - in_image: false
+      type: X-Intersection
+    - in_image: false
+      type: robot
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 1349
+        - 214
+      - - 1368
+        - 224
+      - - 1400
+        - 158
+      - - 1377
+        - 130
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 511
+        - 141
+      - - 532
+        - 135
+      - - 489
+        - 6
+      - - 449
+        - 7
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 1391
+        - 243
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 300
+        - 215
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 465
+        - 157
+    - in_image: true
+      type: ball
+      vector:
+      - - 823
+        - 733
+      - - 1002
+        - 895
+    - in_image: true
+      type: ball
+      vector:
+      - - 602
+        - 662
+      - - 767
+        - 829
+  1067-396.jpg:
+    annotations:
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 1329
+        - 340
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 1161
+        - 259
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 775
+        - 206
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 598
+        - 224
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 1172
+        - 515
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 535
+        - 392
+    - in_image: false
+      type: robot
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 250
+        - 370
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 708
+        - 193
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 808
+        - 193
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 1132
+        - 236
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 1237
+        - 270
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 1051
+        - 219
+      - - 1066
+        - 224
+      - - 1080
+        - 128
+      - - 1062
+        - 127
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 889
+        - 197
+      - - 902
+        - 197
+      - - 907
+        - 108
+      - - 894
+        - 104
+    - in_image: false
+      type: ball
+  1067-402.jpg:
+    annotations:
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 1436
+        - 661
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 922
+        - 204
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 574
+        - 145
+    - in_image: false
+      type: X-Intersection
+    - in_image: true
+      type: robot
+      vector:
+      - - 836
+        - 90
+      - - 890
+        - 151
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 1409
+        - 555
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 989
+        - 203
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 1379
+        - 519
+      - - 1388
+        - 535
+      - - 1434
+        - 491
+      - - 1436
+        - 458
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 1016
+        - 213
+      - - 1033
+        - 222
+      - - 1132
+        - 5
+      - - 1110
+        - 5
+    - in_image: true
+      type: ball
+      vector:
+      - - 662
+        - 397
+      - - 773
+        - 507
+  1067-517.jpg:
+    annotations:
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 1333
+        - 408
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 804
+        - 204
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 502
+        - 222
+    - in_image: false
+      type: X-Intersection
+    - in_image: false
+      type: robot
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 848
+        - 184
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 1372
+        - 403
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 1277
+        - 336
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 1180
+        - 287
+      - - 1193
+        - 294
+      - - 1242
+        - 178
+      - - 1224
+        - 169
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 963
+        - 208
+      - - 981
+        - 215
+      - - 1010
+        - 86
+      - - 988
+        - 79
+    - in_image: true
+      type: ball
+      vector:
+      - - 382
+        - 276
+      - - 446
+        - 339
+  1067-561.jpg:
+    annotations:
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 130
+        - 309
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 318
+        - 371
+    - in_image: false
+      type: X-Intersection
+    - in_image: false
+      type: robot
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 60
+        - 389
+    - in_image: false
+      type: goalpost
+    - in_image: false
+      type: ball
+  1067-581.jpg:
+    annotations:
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 151
+        - 368
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 1346
+        - 388
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 598
+        - 200
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 749
+        - 193
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 902
+        - 263
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 672
+        - 324
+    - in_image: true
+      type: robot
+      vector:
+      - - 0
+        - 390
+      - - 447
+        - 875
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 598
+        - 184
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 555
+        - 193
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 1032
+        - 236
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 484
+        - 208
+      - - 499
+        - 208
+      - - 493
+        - 128
+      - - 478
+        - 127
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 348
+        - 246
+      - - 360
+        - 244
+      - - 346
+        - 154
+      - - 335
+        - 158
+    - in_image: true
+      type: ball
+      vector:
+      - - 756
+        - 201
+      - - 786
+        - 233
+  1067-683.jpg:
+    annotations:
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 1009
+        - 250
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 834
+        - 239
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 329
+        - 368
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 922
+        - 222
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 813
+        - 228
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 53
+        - 591
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 1371
+        - 395
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 861
+        - 429
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 325
+        - 521
+    - in_image: true
+      type: robot
+      vector:
+      - - 362
+        - 232
+      - - 554
+        - 464
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 734
+        - 233
+      - - 753
+        - 230
+      - - 742
+        - 145
+      - - 729
+        - 145
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 581
+        - 263
+      - - 596
+        - 259
+      - - 583
+        - 171
+      - - 565
+        - 174
+    - in_image: true
+      type: ball
+      vector:
+      - - 730
+        - 549
+      - - 834
+        - 663
+    - in_image: true
+      type: ball
+      vector:
+      - - 362
+        - 801
+      - - 473
+        - 889
+  1067-696.jpg:
+    annotations:
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 1261
+        - 519
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 1007
+        - 355
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 1300
+        - 517
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 1196
+        - 414
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 324
+        - 248
+    - in_image: false
+      type: X-Intersection
+    - in_image: false
+      type: robot
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 1316
+        - 534
+      - - 1331
+        - 548
+      - - 1438
+        - 395
+      - - 1436
+        - 355
+    - in_image: false
+      type: ball
+  1067-70.jpg:
+    annotations:
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 858
+        - 462
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 421
+        - 506
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 75
+        - 716
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 893
+        - 289
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 1090
+        - 325
+    - in_image: false
+      type: X-Intersection
+    - in_image: true
+      type: robot
+      vector:
+      - - 859
+        - 217
+      - - 929
+        - 294
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 1139
+        - 340
+      - - 1174
+        - 348
+      - - 1174
+        - 1
+      - - 1093
+        - 3
+    - in_image: false
+      type: ball
+  1067-723.jpg:
+    annotations:
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 1125
+        - 237
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 786
+        - 204
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 1161
+        - 219
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 1007
+        - 167
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 116
+        - 480
+    - in_image: false
+      type: X-Intersection
+    - in_image: false
+      type: robot
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 1185
+        - 228
+      - - 1202
+        - 232
+      - - 1274
+        - 1
+      - - 1220
+        - 1
+    - in_image: true
+      type: ball
+      vector:
+      - - 772
+        - 332
+      - - 850
+        - 418
+  1067-936.jpg:
+    annotations:
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 898
+        - 178
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 985
+        - 276
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 725
+        - 167
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 189
+        - 182
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 1416
+        - 769
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 837
+        - 163
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 697
+        - 134
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 252
+        - 145
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 156
+        - 167
+    - in_image: false
+      type: X-Intersection
+    - in_image: true
+      type: robot
+      vector:
+      - - 571
+        - 29
+      - - 635
+        - 151
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 359
+        - 123
+      - - 381
+        - 123
+      - - 388
+        - 1
+      - - 370
+        - 1
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 581
+        - 119
+      - - 600
+        - 123
+      - - 624
+        - 3
+      - - 605
+        - 3
+    - in_image: true
+      type: ball
+      vector:
+      - - 756
+        - 279
+      - - 822
+        - 351
+    - in_image: true
+      type: ball
+      vector:
+      - - 162
+        - 349
+      - - 236
+        - 435
+  1067-frame1130.jpg:
+    annotations:
+    - in_image: false
+      type: L-Intersection
+    - in_image: false
+      type: T-Intersection
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 1405
+        - 230
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 602
+        - 208
+    - in_image: true
+      type: robot
+      vector:
+      - - 319
+        - 0
+      - - 772
+        - 263
+    - in_image: true
+      type: robot
+      vector:
+      - - 0
+        - 276
+      - - 370
+        - 595
+    - in_image: false
+      type: goalpost
+    - in_image: true
+      type: ball
+      vector:
+      - - 1272
+        - 13
+      - - 1348
+        - 104
+    - in_image: true
+      type: ball
+      vector:
+      - - 657
+        - 549
+      - - 826
+        - 724
+    - in_image: true
+      type: ball
+      vector:
+      - - 493
+        - 321
+      - - 638
+        - 467
+  1067-frame2840.jpg:
+    annotations:
+    - in_image: true
+      type: ball
+      vector:
+      - - 1409
+        - 467
+      - - 1440
+        - 554
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 598
+        - 289
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 672
+        - 313
+    - in_image: false
+      type: T-Intersection
+    - in_image: false
+      type: X-Intersection
+    - in_image: true
+      type: robot
+      vector:
+      - - 1048
+        - 109
+      - - 1353
+        - 757
+    - in_image: true
+      type: robot
+      vector:
+      - - 991
+        - 221
+      - - 1077
+        - 414
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 359
+        - 412
+      - - 384
+        - 399
+      - - 272
+        - 33
+      - - 208
+        - 53
+    - in_image: true
+      type: ball
+      vector:
+      - - 66
+        - 735
+      - - 123
+        - 804
+    - in_image: true
+      type: ball
+      vector:
+      - - 1220
+        - 855
+      - - 1351
+        - 1000
+  1067-frame3220.jpg:
+    annotations:
+    - in_image: false
+      type: L-Intersection
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 457
+        - 190
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 1358
+        - 410
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 926
+        - 226
+    - in_image: true
+      type: robot
+      vector:
+      - - 1311
+        - 230
+      - - 1377
+        - 304
+    - in_image: true
+      type: robot
+      vector:
+      - - 1225
+        - 232
+      - - 1307
+        - 315
+    - in_image: true
+      type: robot
+      vector:
+      - - 1016
+        - 68
+      - - 1077
+        - 186
+    - in_image: true
+      type: robot
+      vector:
+      - - 61
+        - 337
+      - - 201
+        - 536
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 1231
+        - 191
+      - - 1246
+        - 198
+      - - 1289
+        - 36
+      - - 1272
+        - 31
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 970
+        - 112
+      - - 981
+        - 114
+      - - 998
+        - 3
+      - - 977
+        - 1
+    - in_image: true
+      type: ball
+      vector:
+      - - 647
+        - 384
+      - - 753
+        - 487
+    - in_image: true
+      type: ball
+      vector:
+      - - 1059
+        - 233
+      - - 1128
+        - 302
+    - in_image: true
+      type: ball
+      vector:
+      - - 1240
+        - 210
+      - - 1262
+        - 233
+  1067-frame3970.jpg:
+    annotations:
+    - in_image: false
+      type: L-Intersection
+    - in_image: false
+      type: T-Intersection
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 1388
+        - 565
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 399
+        - 988
+    - in_image: true
+      type: robot
+      vector:
+      - - 654
+        - 0
+      - - 720
+        - 63
+    - in_image: true
+      type: robot
+      vector:
+      - - 1105
+        - 6
+      - - 1162
+        - 112
+    - in_image: true
+      type: robot
+      vector:
+      - - 271
+        - 175
+      - - 370
+        - 226
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 388
+        - 108
+      - - 406
+        - 99
+      - - 370
+        - 1
+      - - 344
+        - 3
+    - in_image: true
+      type: ball
+      vector:
+      - - 537
+        - 435
+      - - 658
+        - 561
+  1067-frame510.jpg:
+    annotations:
+    - in_image: false
+      type: L-Intersection
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 147
+        - 775
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 1152
+        - 182
+    - in_image: false
+      type: X-Intersection
+    - in_image: true
+      type: robot
+      vector:
+      - - 105
+        - 543
+      - - 530
+        - 934
+    - in_image: false
+      type: goalpost
+    - in_image: true
+      type: ball
+      vector:
+      - - 1100
+        - 194
+      - - 1147
+        - 246
+  130-16_02_2018__11_16_34_0145_upper.png:
+    annotations:
+    - in_image: false
+      type: L-Intersection
+    - in_image: false
+      type: X-Intersection
+    - in_image: false
+      type: goalpost
+    - in_image: false
+      type: T-Intersection
+    - in_image: false
+      type: ball
+    - in_image: false
+      type: robot
+  130-16_02_2018__11_16_34_0170_upper.png:
+    annotations:
+    - in_image: true
+      type: robot
+      vector:
+      - - 572
+        - 205
+      - - 640
+        - 378
+    - in_image: true
+      type: robot
+      vector:
+      - - 482
+        - 0
+      - - 640
+        - 140
+    - in_image: false
+      type: L-Intersection
+    - in_image: false
+      type: X-Intersection
+    - in_image: false
+      type: goalpost
+    - in_image: false
+      type: T-Intersection
+    - in_image: true
+      type: ball
+      vector:
+      - - 354
+        - 203
+      - - 474
+        - 301
+  130-16_02_2018__11_16_34_0354_upper.png:
+    annotations:
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 236
+        - 116
+    - in_image: false
+      type: X-Intersection
+    - in_image: false
+      type: goalpost
+    - in_image: false
+      type: T-Intersection
+    - in_image: false
+      type: ball
+    - in_image: false
+      type: robot
+  130-16_02_2018__11_16_34_0398_upper.png:
+    annotations:
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 115
+        - 200
+    - in_image: false
+      type: X-Intersection
+    - in_image: false
+      type: goalpost
+    - in_image: false
+      type: T-Intersection
+    - in_image: false
+      type: ball
+    - in_image: true
+      type: robot
+      vector:
+      - - 518
+        - 125
+      - - 640
+        - 322
+  130-16_02_2018__11_16_34_0575_upper.png:
+    annotations:
+    - in_image: false
+      type: L-Intersection
+    - in_image: false
+      type: X-Intersection
+    - in_image: false
+      type: goalpost
+    - in_image: false
+      type: T-Intersection
+    - in_image: false
+      type: ball
+    - in_image: false
+      type: robot
+  131-16_02_2018__11_18_08_0123_upper.png:
+    annotations:
+    - in_image: false
+      type: L-Intersection
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 516
+        - 275
+    - in_image: false
+      type: goalpost
+    - in_image: false
+      type: T-Intersection
+    - in_image: true
+      type: robot
+      vector:
+      - - 530
+        - 98
+      - - 640
+        - 384
+    - in_image: false
+      type: ball
+    - in_image: true
+      type: robot
+      vector:
+      - - 411
+        - 3
+      - - 559
+        - 206
+    - in_image: true
+      type: robot
+      vector:
+      - - 0
+        - 0
+      - - 220
+        - 446
+  131-16_02_2018__11_18_08_0335_upper.png:
+    annotations:
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 614
+        - 138
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 474
+        - 133
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 590
+        - 182
+    - in_image: false
+      type: goalpost
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 284
+        - 161
+    - in_image: false
+      type: robot
+    - in_image: false
+      type: ball
+  131-16_02_2018__11_18_08_0361_upper.png:
+    annotations:
+    - in_image: false
+      type: L-Intersection
+    - in_image: false
+      type: X-Intersection
+    - in_image: false
+      type: goalpost
+    - in_image: false
+      type: T-Intersection
+    - in_image: true
+      type: robot
+      vector:
+      - - 0
+        - 0
+      - - 101
+        - 230
+    - in_image: true
+      type: robot
+      vector:
+      - - 0
+        - 0
+      - - 174
+        - 278
+    - in_image: true
+      type: robot
+      vector:
+      - - 315
+        - 0
+      - - 438
+        - 229
+    - in_image: true
+      type: ball
+      vector:
+      - - 300
+        - 147
+      - - 355
+        - 207
+  131-16_02_2018__11_18_08_0366_upper.png:
+    annotations:
+    - in_image: false
+      type: L-Intersection
+    - in_image: false
+      type: X-Intersection
+    - in_image: false
+      type: goalpost
+    - in_image: false
+      type: T-Intersection
+    - in_image: true
+      type: robot
+      vector:
+      - - 160
+        - 0
+      - - 294
+        - 232
+    - in_image: true
+      type: robot
+      vector:
+      - - 92
+        - 0
+      - - 291
+        - 279
+    - in_image: true
+      type: robot
+      vector:
+      - - 364
+        - 0
+      - - 455
+        - 224
+    - in_image: true
+      type: ball
+      vector:
+      - - 315
+        - 163
+      - - 359
+        - 213
+  131-16_02_2018__11_18_08_0421_upper.png:
+    annotations:
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 225
+        - 95
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 121
+        - 151
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 59
+        - 112
+      - - 70
+        - 112
+      - - 56
+        - 41
+      - - 45
+        - 45
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 414
+        - 114
+    - in_image: true
+      type: robot
+      vector:
+      - - 167
+        - 57
+      - - 216
+        - 130
+    - in_image: true
+      type: robot
+      vector:
+      - - 142
+        - 59
+      - - 192
+        - 136
+    - in_image: true
+      type: robot
+      vector:
+      - - 74
+        - 59
+      - - 116
+        - 126
+    - in_image: true
+      type: robot
+      vector:
+      - - 338
+        - 56
+      - - 371
+        - 106
+    - in_image: true
+      type: robot
+      vector:
+      - - 308
+        - 50
+      - - 350
+        - 123
+    - in_image: true
+      type: robot
+      vector:
+      - - 383
+        - 33
+      - - 424
+        - 152
+    - in_image: true
+      type: robot
+      vector:
+      - - 473
+        - 16
+      - - 597
+        - 228
+    - in_image: true
+      type: ball
+      vector:
+      - - 361
+        - 118
+      - - 388
+        - 143
+  131-16_02_2018__11_18_08_0473_upper.png:
+    annotations:
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 14
+        - 11
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 445
+        - 472
+    - in_image: false
+      type: goalpost
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 6
+        - 8
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 372
+        - 57
+    - in_image: true
+      type: robot
+      vector:
+      - - 0
+        - 0
+      - - 30
+        - 103
+    - in_image: true
+      type: robot
+      vector:
+      - - 54
+        - 0
+      - - 88
+        - 26
+    - in_image: true
+      type: robot
+      vector:
+      - - 91
+        - 0
+      - - 161
+        - 106
+    - in_image: true
+      type: robot
+      vector:
+      - - 386
+        - 0
+      - - 500
+        - 253
+    - in_image: false
+      type: ball
+  131-16_02_2018__11_18_08_0491_upper.png:
+    annotations:
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 220
+        - 65
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 185
+        - 106
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 504
+        - 435
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 59
+        - 103
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 3
+        - 59
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 57
+        - 58
+      - - 68
+        - 58
+      - - 66
+        - 0
+      - - 54
+        - 0
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 425
+        - 109
+    - in_image: true
+      type: robot
+      vector:
+      - - 0
+        - 0
+      - - 31
+        - 80
+    - in_image: true
+      type: robot
+      vector:
+      - - 69
+        - 5
+      - - 134
+        - 99
+    - in_image: true
+      type: robot
+      vector:
+      - - 275
+        - 16
+      - - 351
+        - 198
+    - in_image: false
+      type: ball
+  138-16_02_2018__12_01_43_0050_upper.png:
+    annotations:
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 131
+        - 28
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 320
+        - 36
+    - in_image: false
+      type: X-Intersection
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 370
+        - 29
+      - - 388
+        - 30
+      - - 387
+        - 0
+      - - 370
+        - 1
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 335
+        - 29
+    - in_image: true
+      type: robot
+      vector:
+      - - 393
+        - 0
+      - - 592
+        - 222
+    - in_image: true
+      type: robot
+      vector:
+      - - 538
+        - 0
+      - - 604
+        - 56
+    - in_image: true
+      type: robot
+      vector:
+      - - 238
+        - 0
+      - - 325
+        - 81
+    - in_image: false
+      type: ball
+  138-16_02_2018__12_01_43_0080_upper.png:
+    annotations:
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 228
+        - 202
+    - in_image: false
+      type: X-Intersection
+    - in_image: false
+      type: goalpost
+    - in_image: false
+      type: T-Intersection
+    - in_image: false
+      type: robot
+    - in_image: false
+      type: ball
+  138-16_02_2018__12_01_43_0085_upper.png:
+    annotations:
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 336
+        - 12
+    - in_image: false
+      type: X-Intersection
+    - in_image: false
+      type: goalpost
+    - in_image: false
+      type: T-Intersection
+    - in_image: false
+      type: robot
+    - in_image: false
+      type: ball
+  138-16_02_2018__12_01_43_0106_upper.png:
+    annotations:
+    - in_image: false
+      type: L-Intersection
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 306
+        - 39
+    - in_image: false
+      type: goalpost
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 106
+        - 16
+    - in_image: true
+      type: robot
+      vector:
+      - - 371
+        - 0
+      - - 640
+        - 337
+    - in_image: true
+      type: robot
+      vector:
+      - - 163
+        - 0
+      - - 270
+        - 77
+    - in_image: true
+      type: ball
+      vector:
+      - - 499
+        - 201
+      - - 538
+        - 256
+  138-16_02_2018__12_01_43_0169_upper.png:
+    annotations:
+    - in_image: false
+      type: L-Intersection
+    - in_image: false
+      type: X-Intersection
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 596
+        - 328
+      - - 632
+        - 334
+      - - 639
+        - 266
+      - - 625
+        - 88
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 366
+        - 477
+      - - 454
+        - 479
+      - - 500
+        - 0
+      - - 385
+        - 0
+    - in_image: false
+      type: T-Intersection
+    - in_image: false
+      type: robot
+    - in_image: false
+      type: ball
+  138-16_02_2018__12_01_43_0178_upper.png:
+    annotations:
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 219
+        - 311
+    - in_image: false
+      type: X-Intersection
+    - in_image: false
+      type: goalpost
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 230
+        - 13
+    - in_image: true
+      type: robot
+      vector:
+      - - 380
+        - 0
+      - - 424
+        - 49
+    - in_image: true
+      type: robot
+      vector:
+      - - 452
+        - 0
+      - - 640
+        - 320
+    - in_image: true
+      type: robot
+      vector:
+      - - 71
+        - 0
+      - - 160
+        - 206
+    - in_image: false
+      type: ball
+  138-16_02_2018__12_01_43_0285_upper.png:
+    annotations:
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 473
+        - 210
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 316
+        - 208
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 95
+        - 198
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 353
+        - 322
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 103
+        - 317
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 202
+        - 210
+    - in_image: true
+      type: robot
+      vector:
+      - - 0
+        - 135
+      - - 47
+        - 206
+    - in_image: true
+      type: robot
+      vector:
+      - - 16
+        - 135
+      - - 94
+        - 256
+    - in_image: true
+      type: robot
+      vector:
+      - - 137
+        - 143
+      - - 185
+        - 223
+    - in_image: true
+      type: robot
+      vector:
+      - - 200
+        - 147
+      - - 233
+        - 202
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 283
+        - 202
+      - - 293
+        - 203
+      - - 297
+        - 126
+      - - 287
+        - 126
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 153
+        - 148
+      - - 169
+        - 142
+      - - 167
+        - 120
+      - - 153
+        - 118
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 107
+        - 193
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 314
+        - 203
+    - in_image: false
+      type: ball
+  138-16_02_2018__12_01_43_0343_upper.png:
+    annotations:
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 128
+        - 47
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 92
+        - 115
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 205
+        - 253
+    - in_image: true
+      type: robot
+      vector:
+      - - 165
+        - 0
+      - - 300
+        - 211
+    - in_image: true
+      type: robot
+      vector:
+      - - 531
+        - 0
+      - - 640
+        - 246
+    - in_image: false
+      type: goalpost
+    - in_image: false
+      type: T-Intersection
+    - in_image: true
+      type: ball
+      vector:
+      - - 81
+        - 215
+      - - 147
+        - 278
+  138-16_02_2018__12_01_43_0434_upper.png:
+    annotations:
+    - in_image: false
+      type: L-Intersection
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 194
+        - 228
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 12
+        - 270
+    - in_image: true
+      type: robot
+      vector:
+      - - 106
+        - 88
+      - - 151
+        - 189
+    - in_image: false
+      type: goalpost
+    - in_image: false
+      type: T-Intersection
+    - in_image: false
+      type: ball
+  149-21_02_2018__17_02_52_0098_upper.png:
+    annotations:
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 350
+        - 30
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 490
+        - 39
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 243
+        - 58
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 257
+        - 27
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 320
+        - 27
+      - - 332
+        - 26
+      - - 333
+        - 1
+      - - 323
+        - 1
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 228
+        - 19
+      - - 238
+        - 20
+      - - 239
+        - 0
+      - - 228
+        - 0
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 355
+        - 28
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 578
+        - 88
+    - in_image: true
+      type: ball
+      vector:
+      - - 279
+        - 113
+      - - 317
+        - 152
+    - in_image: true
+      type: robot
+      vector:
+      - - 0
+        - 0
+      - - 138
+        - 190
+    - in_image: true
+      type: robot
+      vector:
+      - - 81
+        - 0
+      - - 213
+        - 215
+  149-21_02_2018__17_02_52_0163_upper.png:
+    annotations:
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 203
+        - 30
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 494
+        - 51
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 250
+        - 67
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 262
+        - 38
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 234
+        - 28
+      - - 242
+        - 31
+      - - 243
+        - 1
+      - - 233
+        - 0
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 585
+        - 99
+    - in_image: true
+      type: ball
+      vector:
+      - - 412
+        - 91
+      - - 439
+        - 118
+    - in_image: true
+      type: robot
+      vector:
+      - - 42
+        - 0
+      - - 206
+        - 283
+    - in_image: true
+      type: robot
+      vector:
+      - - 250
+        - 0
+      - - 376
+        - 176
+  151-21_02_2018__17_23_31_0032_upper.png:
+    annotations:
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 526
+        - 92
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 580
+        - 131
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 388
+        - 112
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 594
+        - 99
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 563
+        - 90
+      - - 572
+        - 91
+      - - 583
+        - 31
+      - - 574
+        - 30
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 216
+        - 95
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 540
+        - 89
+    - in_image: true
+      type: ball
+      vector:
+      - - 629
+        - 90
+      - - 640
+        - 100
+    - in_image: true
+      type: robot
+      vector:
+      - - 196
+        - 212
+      - - 512
+        - 480
+  151-21_02_2018__17_23_31_0261_upper.png:
+    annotations:
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 527
+        - 92
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 428
+        - 81
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 387
+        - 112
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 578
+        - 131
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 594
+        - 99
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 472
+        - 121
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 11
+        - 207
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 562
+        - 92
+      - - 572
+        - 92
+      - - 582
+        - 32
+      - - 571
+        - 30
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 214
+        - 95
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 537
+        - 89
+    - in_image: true
+      type: ball
+      vector:
+      - - 629
+        - 90
+      - - 640
+        - 100
+    - in_image: true
+      type: robot
+      vector:
+      - - 52
+        - 0
+      - - 257
+        - 387
+  156-sequences_jasper_kicking_euro_ball_00016.png:
+    annotations:
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 240
+        - 34
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 226
+        - 45
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 162
+        - 150
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 191
+        - 35
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 633
+        - 112
+    - in_image: true
+      type: ball
+      vector:
+      - - 286
+        - 177
+      - - 351
+        - 245
+    - in_image: false
+      type: robot
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 34
+        - 37
+      - - 51
+        - 38
+      - - 50
+        - 1
+      - - 29
+        - 2
+  156-sequences_jasper_kicking_euro_ball_00310.png:
+    annotations:
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 495
+        - 52
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 512
+        - 41
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 400
+        - 179
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 130
+        - 185
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 126
+        - 74
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 456
+        - 42
+    - in_image: true
+      type: ball
+      vector:
+      - - 180
+        - 60
+      - - 219
+        - 97
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 325
+        - 45
+      - - 303
+        - 45
+      - - 303
+        - 0
+      - - 325
+        - 0
+    - in_image: true
+      type: robot
+      vector:
+      - - 52
+        - 6
+      - - 161
+        - 69
+    - in_image: true
+      type: robot
+      vector:
+      - - 174
+        - 0
+      - - 190
+        - 44
+  180-frame0364.png:
+    annotations:
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 383
+        - 193
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 348
+        - 203
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 397
+        - 197
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 426
+        - 257
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 477
+        - 211
+      - - 491
+        - 212
+      - - 482
+        - 40
+      - - 469
+        - 41
+    - in_image: true
+      type: ball
+      vector:
+      - - 444
+        - 195
+      - - 461
+        - 209
+    - in_image: false
+      type: robot
+  180-frame0460.png:
+    annotations:
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 167
+        - 279
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 195
+        - 288
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 144
+        - 282
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 94
+        - 338
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 85
+        - 289
+      - - 98
+        - 290
+      - - 116
+        - 126
+      - - 108
+        - 123
+    - in_image: true
+      type: ball
+      vector:
+      - - 231
+        - 285
+      - - 248
+        - 301
+    - in_image: true
+      type: robot
+      vector:
+      - - 512
+        - 225
+      - - 583
+        - 360
+  180-frame1494.png:
+    annotations:
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 541
+        - 253
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 10
+        - 328
+    - in_image: false
+      type: X-Intersection
+    - in_image: false
+      type: ball
+    - in_image: false
+      type: goalpost
+    - in_image: false
+      type: robot
+  180-frame1991.png:
+    annotations:
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 85
+        - 279
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 64
+        - 309
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 27
+        - 291
+    - in_image: false
+      type: X-Intersection
+    - in_image: false
+      type: ball
+    - in_image: false
+      type: goalpost
+    - in_image: false
+      type: robot
+  180-frame2475.png:
+    annotations:
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 486
+        - 334
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 404
+        - 329
+    - in_image: false
+      type: X-Intersection
+    - in_image: true
+      type: ball
+      vector:
+      - - 233
+        - 308
+      - - 261
+        - 334
+    - in_image: false
+      type: robot
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 287
+        - 323
+      - - 305
+        - 323
+      - - 314
+        - 53
+      - - 296
+        - 53
+  205-1525702693.2911389frame00122.png:
+    annotations:
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 291
+        - 29
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 270
+        - 43
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 247
+        - 30
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 472
+        - 100
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 273
+        - 133
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 136
+        - 153
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 101
+        - 79
+    - in_image: false
+      type: ball
+    - in_image: false
+      type: robot
+    - in_image: false
+      type: goalpost
+  205-1525702701.648514frame00188.png:
+    annotations:
+    - in_image: false
+      type: L-Intersection
+    - in_image: false
+      type: T-Intersection
+    - in_image: false
+      type: X-Intersection
+    - in_image: false
+      type: ball
+    - in_image: false
+      type: goalpost
+    - in_image: false
+      type: robot
+  205-1525702730.2338865frame00422.png:
+    annotations:
+    - in_image: false
+      type: L-Intersection
+    - in_image: false
+      type: T-Intersection
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 182
+        - 106
+    - in_image: false
+      type: ball
+    - in_image: false
+      type: goalpost
+    - in_image: false
+      type: robot
+  205-1525702755.1346123frame00628.png:
+    annotations:
+    - in_image: false
+      type: L-Intersection
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 133
+        - 281
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 528
+        - 159
+    - in_image: false
+      type: X-Intersection
+    - in_image: true
+      type: ball
+      vector:
+      - - 393
+        - 260
+      - - 506
+        - 322
+    - in_image: false
+      type: robot
+    - in_image: false
+      type: goalpost
+  205-1525702760.3134718frame00671.png:
+    annotations:
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 108
+        - 79
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 110
+        - 160
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 199
+        - 104
+    - in_image: false
+      type: X-Intersection
+    - in_image: true
+      type: ball
+      vector:
+      - - 372
+        - 225
+      - - 442
+        - 281
+    - in_image: false
+      type: robot
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 579
+        - 2
+      - - 521
+        - 142
+      - - 542
+        - 151
+      - - 602
+        - 4
+  205-1525702799.4859929frame00993.png:
+    annotations:
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 485
+        - 58
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 194
+        - 90
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 543
+        - 44
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 454
+        - 247
+    - in_image: true
+      type: ball
+      vector:
+      - - 288
+        - 142
+      - - 334
+        - 183
+    - in_image: false
+      type: goalpost
+    - in_image: false
+      type: robot
+  205-1525702813.6617017frame01113.png:
+    annotations:
+    - in_image: false
+      type: L-Intersection
+    - in_image: false
+      type: T-Intersection
+    - in_image: false
+      type: X-Intersection
+    - in_image: false
+      type: ball
+    - in_image: false
+      type: goalpost
+    - in_image: false
+      type: robot
+  205-1525702839.469902frame01325.png:
+    annotations:
+    - in_image: false
+      type: L-Intersection
+    - in_image: false
+      type: T-Intersection
+    - in_image: false
+      type: X-Intersection
+    - in_image: false
+      type: ball
+    - in_image: false
+      type: robot
+    - in_image: false
+      type: goalpost
+  205-1525702855.7458003frame01455.png:
+    annotations:
+    - in_image: false
+      type: L-Intersection
+    - in_image: false
+      type: T-Intersection
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 429
+        - 7
+    - in_image: true
+      type: ball
+      vector:
+      - - 18
+        - 110
+      - - 90
+        - 180
+    - in_image: false
+      type: goalpost
+    - in_image: false
+      type: robot
+  205-1525702863.5053267frame01516.png:
+    annotations:
+    - in_image: false
+      type: L-Intersection
+    - in_image: false
+      type: T-Intersection
+    - in_image: false
+      type: X-Intersection
+    - in_image: false
+      type: ball
+    - in_image: false
+      type: goalpost
+    - in_image: false
+      type: robot
+  205-1525702868.52087frame01554.png:
+    annotations:
+    - in_image: false
+      type: L-Intersection
+    - in_image: false
+      type: T-Intersection
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 613
+        - 252
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 149
+        - 13
+    - in_image: false
+      type: ball
+    - in_image: false
+      type: goalpost
+    - in_image: false
+      type: robot
+  205-1525702944.6473496frame02161.png:
+    annotations:
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 113
+        - 108
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 157
+        - 172
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 35
+        - 123
+    - in_image: false
+      type: X-Intersection
+    - in_image: false
+      type: ball
+    - in_image: false
+      type: goalpost
+    - in_image: false
+      type: robot
+  205-1525702975.2574649frame02404.png:
+    annotations:
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 130
+        - 64
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 69
+        - 67
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 384
+        - 33
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 100
+        - 279
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 297
+        - 107
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 226
+        - 169
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 26
+        - 152
+    - in_image: true
+      type: ball
+      vector:
+      - - 594
+        - 177
+      - - 638
+        - 241
+    - in_image: false
+      type: robot
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 117
+        - 5
+      - - 136
+        - 55
+      - - 153
+        - 50
+      - - 136
+        - 2
+  205-1525702985.6135328frame02493.png:
+    annotations:
+    - in_image: false
+      type: L-Intersection
+    - in_image: false
+      type: T-Intersection
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 433
+        - 169
+    - in_image: false
+      type: ball
+    - in_image: false
+      type: robot
+    - in_image: false
+      type: goalpost
+  205-1525702995.674614frame02577.png:
+    annotations:
+    - in_image: false
+      type: L-Intersection
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 243
+        - 146
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 356
+        - 282
+    - in_image: false
+      type: ball
+    - in_image: false
+      type: robot
+    - in_image: false
+      type: goalpost
+  205-1525703013.9454916frame02732.png:
+    annotations:
+    - in_image: false
+      type: L-Intersection
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 521
+        - 47
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 118
+        - 223
+    - in_image: false
+      type: ball
+    - in_image: false
+      type: goalpost
+    - in_image: false
+      type: robot
+  228-22_05_2018__13_49_14_0112_upper.png:
+    annotations:
+    - in_image: false
+      type: L-Intersection
+    - in_image: false
+      type: T-Intersection
+    - in_image: false
+      type: X-Intersection
+    - in_image: false
+      type: goalpost
+    - in_image: false
+      type: ball
+    - in_image: false
+      type: robot
+  232-22_05_2018__14_47_42_0042_lower.png:
+    annotations:
+    - in_image: false
+      type: L-Intersection
+    - in_image: false
+      type: T-Intersection
+    - in_image: false
+      type: X-Intersection
+    - in_image: false
+      type: robot
+    - in_image: false
+      type: goalpost
+    - in_image: false
+      type: ball
+  232-22_05_2018__14_47_42_0156_lower.png:
+    annotations:
+    - in_image: false
+      type: L-Intersection
+    - in_image: false
+      type: T-Intersection
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 187
+        - 187
+    - in_image: false
+      type: robot
+    - in_image: false
+      type: goalpost
+    - in_image: false
+      type: ball
+  232-22_05_2018__14_47_42_0401_lower.png:
+    annotations:
+    - in_image: false
+      type: L-Intersection
+    - in_image: false
+      type: T-Intersection
+    - in_image: false
+      type: X-Intersection
+    - in_image: false
+      type: robot
+    - in_image: false
+      type: goalpost
+    - in_image: false
+      type: ball
+  242-01_06_2018__17_17_01_0157_upper.png:
+    annotations:
+    - in_image: false
+      type: L-Intersection
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 226
+        - 246
+    - in_image: false
+      type: X-Intersection
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 352
+        - 302
+      - - 413
+        - 300
+      - - 436
+        - 1
+      - - 361
+        - 1
+    - in_image: false
+      type: ball
+    - in_image: false
+      type: robot
+  242-01_06_2018__17_17_01_0221_upper.png:
+    annotations:
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 261
+        - 128
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 408
+        - 380
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 38
+        - 305
+    - in_image: false
+      type: X-Intersection
+    - in_image: false
+      type: goalpost
+    - in_image: true
+      type: ball
+      vector:
+      - - 627
+        - 167
+      - - 640
+        - 182
+    - in_image: false
+      type: robot
+  243-01_06_2018__17_17_01_0252_lower.png:
+    annotations:
+    - in_image: false
+      type: L-Intersection
+    - in_image: false
+      type: T-Intersection
+    - in_image: false
+      type: X-Intersection
+    - in_image: false
+      type: goalpost
+    - in_image: false
+      type: ball
+    - in_image: false
+      type: robot
+  243-01_06_2018__17_17_01_0289_lower.png:
+    annotations:
+    - in_image: false
+      type: L-Intersection
+    - in_image: false
+      type: T-Intersection
+    - in_image: false
+      type: X-Intersection
+    - in_image: false
+      type: goalpost
+    - in_image: false
+      type: ball
+    - in_image: true
+      type: robot
+      vector:
+      - - 12
+        - 0
+      - - 282
+        - 185
+  243-01_06_2018__17_17_01_0343_lower.png:
+    annotations:
+    - in_image: false
+      type: L-Intersection
+    - in_image: false
+      type: T-Intersection
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 220
+        - 128
+    - in_image: false
+      type: goalpost
+    - in_image: false
+      type: ball
+    - in_image: false
+      type: robot
+  243-01_06_2018__17_17_01_0453_lower.png:
+    annotations:
+    - in_image: false
+      type: L-Intersection
+    - in_image: false
+      type: T-Intersection
+    - in_image: false
+      type: X-Intersection
+    - in_image: false
+      type: goalpost
+    - in_image: false
+      type: ball
+    - in_image: true
+      type: robot
+      vector:
+      - - 26
+        - 0
+      - - 112
+        - 29
+  243-01_06_2018__17_17_01_0459_lower.png:
+    annotations:
+    - in_image: false
+      type: L-Intersection
+    - in_image: false
+      type: T-Intersection
+    - in_image: false
+      type: X-Intersection
+    - in_image: false
+      type: goalpost
+    - in_image: true
+      type: ball
+      vector:
+      - - 126
+        - 49
+      - - 196
+        - 113
+    - in_image: true
+      type: robot
+      vector:
+      - - 100
+        - 0
+      - - 205
+        - 66
+  258-aframe0202.jpg:
+    annotations:
+    - in_image: false
+      type: L-Intersection
+    - in_image: false
+      type: T-Intersection
+    - in_image: false
+      type: X-Intersection
+    - in_image: false
+      type: robot
+    - in_image: true
+      type: ball
+      vector:
+      - - 282
+        - 238
+      - - 376
+        - 338
+    - in_image: false
+      type: goalpost
+  258-bframe0211.jpg:
+    annotations:
+    - in_image: false
+      type: L-Intersection
+    - in_image: false
+      type: T-Intersection
+    - in_image: false
+      type: X-Intersection
+    - in_image: true
+      type: ball
+      vector:
+      - - 482
+        - 71
+      - - 577
+        - 151
+    - in_image: true
+      type: ball
+      vector:
+      - - 0
+        - 313
+      - - 70
+        - 359
+    - in_image: false
+      type: robot
+    - in_image: false
+      type: goalpost
+  258-cframe0086.jpg:
+    annotations:
+    - in_image: false
+      type: L-Intersection
+    - in_image: false
+      type: T-Intersection
+    - in_image: false
+      type: X-Intersection
+    - in_image: true
+      type: ball
+      vector:
+      - - 192
+        - 142
+      - - 369
+        - 321
+    - in_image: false
+      type: robot
+    - in_image: false
+      type: goalpost
+  289-27_07_2018__16_11_04_0146_upper.png:
+    annotations:
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 569
+        - 177
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 386
+        - 185
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 103
+        - 183
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 115
+        - 175
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 375
+        - 177
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 246
+        - 197
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 315
+        - 175
+      - - 329
+        - 177
+      - - 334
+        - 82
+      - - 320
+        - 83
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 154
+        - 174
+      - - 167
+        - 177
+      - - 171
+        - 79
+      - - 157
+        - 77
+    - in_image: false
+      type: ball
+    - in_image: true
+      type: robot
+      vector:
+      - - 153
+        - 99
+      - - 259
+        - 310
+    - in_image: true
+      type: robot
+      vector:
+      - - 395
+        - 106
+      - - 488
+        - 259
+  375-frame000054.png:
+    annotations:
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 136
+        - 81
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 69
+        - 92
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 177
+        - 90
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 125
+        - 309
+    - in_image: false
+      type: robot
+    - in_image: true
+      type: ball
+      vector:
+      - - 200
+        - 212
+      - - 280
+        - 290
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 274
+        - 111
+      - - 290
+        - 116
+      - - 300
+        - 0
+      - - 287
+        - 0
+  375-frame000978.png:
+    annotations:
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 532
+        - 157
+    - in_image: false
+      type: T-Intersection
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 303
+        - 254
+    - in_image: false
+      type: robot
+    - in_image: true
+      type: ball
+      vector:
+      - - 325
+        - 221
+      - - 377
+        - 270
+    - in_image: false
+      type: goalpost
+  375-frame002114.png:
+    annotations:
+    - in_image: false
+      type: L-Intersection
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 200
+        - 184
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 197
+        - 352
+    - in_image: false
+      type: robot
+    - in_image: false
+      type: ball
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 103
+        - 10
+      - - 120
+        - 183
+      - - 136
+        - 183
+      - - 116
+        - 13
+  375-frame002126.png:
+    annotations:
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 352
+        - 222
+      - - 361
+        - 220
+      - - 350
+        - 75
+      - - 341
+        - 75
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 2
+        - 251
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 482
+        - 216
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 477
+        - 228
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 444
+        - 218
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 30
+        - 241
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 238
+        - 258
+    - in_image: false
+      type: robot
+    - in_image: false
+      type: ball
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 124
+        - 235
+      - - 135
+        - 233
+      - - 123
+        - 76
+      - - 112
+        - 74
+  614-frame0882.jpg:
+    annotations:
+    - in_image: false
+      type: L-Intersection
+    - in_image: false
+      type: T-Intersection
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 393
+        - 176
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 121
+        - 140
+      - - 92
+        - 2
+      - - 68
+        - 2
+      - - 90
+        - 146
+    - in_image: false
+      type: ball
+    - in_image: true
+      type: robot
+      vector:
+      - - 0
+        - 52
+      - - 36
+        - 217
+    - in_image: true
+      type: robot
+      vector:
+      - - 193
+        - 33
+      - - 235
+        - 155
+  614-frame2203.jpg:
+    annotations:
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 310
+        - 98
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 378
+        - 102
+    - in_image: false
+      type: T-Intersection
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 511
+        - 154
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 60
+        - 231
+      - - 2
+        - 2
+      - - 0
+        - 151
+      - - 23
+        - 239
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 268
+        - 123
+      - - 258
+        - 1
+      - - 244
+        - 1
+      - - 256
+        - 130
+    - in_image: false
+      type: ball
+    - in_image: true
+      type: robot
+      vector:
+      - - 271
+        - 44
+      - - 317
+        - 143
+    - in_image: true
+      type: robot
+      vector:
+      - - 381
+        - 58
+      - - 426
+        - 141
+  614-frame2290.jpg:
+    annotations:
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 117
+        - 47
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 416
+        - 35
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 518
+        - 68
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 253
+        - 99
+    - in_image: false
+      type: goalpost
+    - in_image: false
+      type: ball
+    - in_image: false
+      type: robot
+  615-frame6562.jpg:
+    annotations:
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 423
+        - 109
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 456
+        - 119
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 63
+        - 240
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 411
+        - 114
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 34
+        - 215
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 416
+        - 174
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 343
+        - 132
+      - - 334
+        - 0
+      - - 347
+        - 1
+      - - 354
+        - 132
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 165
+        - 182
+      - - 133
+        - 0
+      - - 117
+        - 1
+      - - 152
+        - 185
+    - in_image: true
+      type: ball
+      vector:
+      - - 603
+        - 186
+      - - 630
+        - 212
+    - in_image: true
+      type: robot
+      vector:
+      - - 567
+        - 110
+      - - 619
+        - 207
+  615-frame8446.jpg:
+    annotations:
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 280
+        - 108
+      - - 301
+        - 105
+      - - 298
+        - 6
+      - - 283
+        - 15
+    - in_image: false
+      type: L-Intersection
+    - in_image: false
+      type: T-Intersection
+    - in_image: false
+      type: X-Intersection
+    - in_image: false
+      type: ball
+    - in_image: true
+      type: robot
+      vector:
+      - - 111
+        - 43
+      - - 185
+        - 217
+    - in_image: true
+      type: robot
+      vector:
+      - - 130
+        - 6
+      - - 180
+        - 102
+    - in_image: true
+      type: robot
+      vector:
+      - - 353
+        - 20
+      - - 414
+        - 163
+  627-frame1669.jpg:
+    annotations:
+    - in_image: false
+      type: L-Intersection
+    - in_image: false
+      type: T-Intersection
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 599
+        - 38
+    - in_image: true
+      type: ball
+      vector:
+      - - 416
+        - 256
+      - - 620
+        - 480
+    - in_image: false
+      type: robot
+    - in_image: false
+      type: goalpost
+  627-frame2118.jpg:
+    annotations:
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 237
+        - 317
+    - in_image: false
+      type: T-Intersection
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 610
+        - 413
+    - in_image: false
+      type: robot
+    - in_image: true
+      type: ball
+      vector:
+      - - 125
+        - 387
+      - - 201
+        - 464
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 393
+        - 322
+      - - 420
+        - 326
+      - - 422
+        - 84
+      - - 402
+        - 86
+  689-1530135555.2971082frame14065.jpg:
+    annotations:
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 229
+        - 139
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 243
+        - 146
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 213
+        - 144
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 455
+        - 148
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 385
+        - 172
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 288
+        - 202
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 169
+        - 171
+    - in_image: false
+      type: robot
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 161
+        - 152
+      - - 153
+        - 34
+      - - 140
+        - 34
+      - - 150
+        - 151
+    - in_image: true
+      type: ball
+      vector:
+      - - 329
+        - 163
+      - - 355
+        - 189
+  689-15301478524957035frame02077_merel.jpg:
+    annotations:
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 326
+        - 1018
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 692
+        - 901
+    - in_image: false
+      type: X-Intersection
+    - in_image: false
+      type: robot
+    - in_image: false
+      type: ball
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 1153
+        - 2
+      - - 1204
+        - 739
+      - - 1284
+        - 734
+      - - 1235
+        - 2
+  81-test_nagoya_game_a_00157.png:
+    annotations:
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 492
+        - 191
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 447
+        - 180
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 593
+        - 246
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 387
+        - 242
+    - in_image: true
+      type: robot
+      vector:
+      - - 397
+        - 151
+      - - 445
+        - 291
+    - in_image: true
+      type: robot
+      vector:
+      - - 44
+        - 87
+      - - 127
+        - 274
+    - in_image: true
+      type: ball
+      vector:
+      - - 244
+        - 218
+      - - 278
+        - 254
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 99
+        - 0
+      - - 121
+        - 0
+      - - 116
+        - 154
+      - - 100
+        - 151
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 369
+        - 0
+      - - 354
+        - 175
+      - - 370
+        - 175
+      - - 385
+        - 1
+  81-test_nagoya_game_d_00104.png:
+    annotations:
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 596
+        - 269
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 128
+        - 264
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 342
+        - 298
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 419
+        - 373
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 294
+        - 372
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 161
+        - 370
+    - in_image: true
+      type: X-Intersection
+      vector:
+      - - 161
+        - 568
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 641
+        - 268
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 609
+        - 284
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 100
+        - 280
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 83
+        - 262
+    - in_image: true
+      type: robot
+      vector:
+      - - 351
+        - 227
+      - - 377
+        - 272
+    - in_image: true
+      type: robot
+      vector:
+      - - 219
+        - 298
+      - - 252
+        - 390
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 482
+        - 85
+      - - 480
+        - 269
+      - - 493
+        - 271
+      - - 494
+        - 80
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 220
+        - 82
+      - - 228
+        - 268
+      - - 242
+        - 266
+      - - 233
+        - 82
+    - in_image: true
+      type: ball
+      vector:
+      - - 237
+        - 367
+      - - 276
+        - 401
+  827-img00152.png:
+    annotations:
+    - in_image: true
+      type: T-Intersection
+      vector:
+      - - 264
+        - 271
+    - in_image: false
+      type: X-Intersection
+    - in_image: true
+      type: L-Intersection
+      vector:
+      - - 230
+        - 302
+    - in_image: false
+      type: robot
+    - in_image: false
+      type: ball
+    - in_image: true
+      type: goalpost
+      vector:
+      - - 355
+        - 0
+      - - 424
+        - 218
+      - - 435
+        - 211
+      - - 367
+        - 0
+  827-img00529.png:
+    annotations:
+    - in_image: true
+      type: ball
+      vector:
+      - - 154
+        - 45
+      - - 422
+        - 327
+    - in_image: false
+      type: T-Intersection
+    - in_image: false
+      type: X-Intersection
+    - in_image: false
+      type: L-Intersection
+    - in_image: false
+      type: robot
+    - in_image: false
+      type: goalpost
+  827-img00556.png:
+    annotations:
+    - in_image: false
+      type: T-Intersection
+    - in_image: false
+      type: X-Intersection
+    - in_image: false
+      type: L-Intersection
+    - in_image: false
+      type: robot
+    - in_image: true
+      type: ball
+      vector:
+      - - 85
+        - 298
+      - - 357
+        - 480
+    - in_image: false
+      type: goalpost
+  827-img00893.png:
+    annotations:
+    - in_image: false
+      type: T-Intersection
+    - in_image: false
+      type: X-Intersection
+    - in_image: false
+      type: L-Intersection
+    - in_image: false
+      type: robot
+    - in_image: true
+      type: ball
+      vector:
+      - - 0
+        - 0
+      - - 87
+        - 192
+    - in_image: false
+      type: goalpost
+  827-img01103.png:
+    annotations:
+    - in_image: false
+      type: T-Intersection
+    - in_image: false
+      type: X-Intersection
+    - in_image: false
+      type: L-Intersection
+    - in_image: false
+      type: robot
+    - in_image: false
+      type: goalpost
+    - in_image: false
+      type: ball

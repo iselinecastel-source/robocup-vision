@@ -44,35 +44,16 @@ Sur la caméra haute, les deux modèles retrouvent presque autant de balles. Sur
 
 ## Lancer la démo
 
-### Sur de vraies images de TORSO-21
-
-Télécharger le [jeu de test réel officiel](https://data.bit-bots.de/TORSO-21/reality/test.zip), l’extraire, puis installer les dépendances depuis le dossier du projet et indiquer le chemin du dossier extrait qui contient `images/` et `annotations.yaml`.
+Le dépôt inclut **120 images annotées** du jeu de test réel de TORSO-21. À chaque lancement, 30 images sont tirées au hasard sans remise. Deux tirages peuvent avoir des images en commun. Le programme contrôle les annotations, écarte les doublons exacts, répartit les images en gardant les groupes de scènes proches ensemble, puis entraîne et teste un mini-modèle YOLO26s sur CPU.
 
 ```bash
-python -m pip install -r requirements.txt
-python src/torso_demo.py "/chemin/vers/test"
-```
-
-Le script tire au hasard **30 séquences**, puis une image annotée par séquence, avec une graine fixe pour reproduire le tirage. Il ajoute une copie exacte pour tester la détection des doublons, puis lance le contrôle, le nettoyage et l’export YOLO. Ouvrir `results/demo_torso21/3.html` pour voir la répartition obtenue.
-
-### Aperçu sans télécharger d’images
-
-Le programme dessine **30 images de terrain de soccer** avec des robots, des balles, des poteaux et des intersections, puis crée leurs annotations. Les positions des robots et des balles varient selon un tirage à graine fixe, ce qui donne les mêmes images à chaque génération. Le lot est entièrement synthétique.
-
-Une copie exacte est ajoutée pour tester le nettoyage. Après détection du doublon, il reste **18 images pour l’entraînement, 6 pour la validation et 6 pour le test**.
-
-Utiliser Python 3.10 ou une version plus récente avec Tkinter. Dans un environnement virtuel, à la racine du dépôt, exécuter les commandes suivantes.
-
-```bash
-python -m pip install -r requirements.txt
+python -m pip install -r requirements-mini.txt
 python main.py
 ```
 
-1. Sélectionner **Démo synthétique**.
-2. Cocher **Préparer le dataset YOLO**. Le contrôle et le nettoyage se cochent automatiquement.
-3. Cliquer sur **Lancer**. Les rapports sont enregistrés dans `results/demo/`.
+Dans la fenêtre, choisir **Démo TORSO-21** et cliquer sur **Lancer**. Les quatre étapes sont cochées au départ. Chaque lancement crée un dossier dans `results/demo_torso21/` avec la liste des images tirées et les rapports HTML. Le premier entraînement peut télécharger les poids de départ de YOLO26s. La démo fonctionne aussi avec `python src/torso_demo.py`.
 
-Pour entraîner et tester le mini-modèle sur CPU, installer `python -m pip install -r requirements-mini.txt`, puis relancer le programme et cocher la quatrième case.
+Images et annotations de Hamburg Bit-Bots, sous licence MIT. [Projet source](https://github.com/bit-bots/TORSO_21_dataset) · [Licence](demo_images/torso21/LICENSE) · [Citation](demo_images/torso21/CITATION.cff)
 
 ## Accès aux données et aux poids
 

@@ -16,11 +16,10 @@ from data_control.main import main as audit
 from data_cleaning.main import main as clean
 import data_preparation.main as prepare
 from training.main import stop_m0, validate
-from sample import BASE, generate
+from torso_demo import DEMO_POOL
 
 
 def test_public():
-    generate()
     assert len(torso.plan()) == 15464
     trainer = SimpleNamespace(epoch=34, stop=False)
     stop_m0(trainer)
@@ -30,7 +29,7 @@ def test_public():
     assert trainer.stop
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
-        names = sorted((BASE / "images").glob("*.png"))
+        names = sorted((DEMO_POOL / "images").glob("*.png"))
         manifest = {}
         for source in ("reality", "simulation"):
             with zipfile.ZipFile(root / (source + ".zip"), "w") as archive:

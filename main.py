@@ -14,14 +14,13 @@ from data_cleaning.main import main as clean
 from data_preparation.main import main as prepare
 
 SOURCES = [
-    "Démo synthétique · 30 images + 1 copie · CPU",
+    "Démo TORSO-21 · 30 images tirées parmi 120",
     "Dossier d’images · sans analyse des annotations",
     "TORSO-21 complet · 15 464 images brutes · Drive + Colab",
     "TORSO-21 · analyse des empreintes Drive",
     "TORSO-21 préparé · entraînement via archives privées · Colab GPU",
     "Test TORSO-21 · M0 · 1 539 images",
     "Comparaison · M0 et YOEO · 1 015 images",
-    "Démo · évaluer le mini-modèle sur 6 images",
 ]
 ACTIONS = [
     "Contrôler les données",
@@ -32,6 +31,10 @@ ACTIONS = [
 
 
 def run(source, folder, stage, lang="fr", output=None):
+    if source == 0:
+        from torso_demo import run as run_torso_demo
+
+        return run_torso_demo(output=output, lang=lang, stage=stage)
     if source == 1 and stage == 3:
         raise ValueError("La préparation YOLO nécessite les annotations TORSO-21.")
     args = ["--lang", lang]
@@ -84,18 +87,10 @@ def run(source, folder, stage, lang="fr", output=None):
     if stage >= 3:
         a.stage = 3
         prepare(a)
-    if source == 0 and stage == 4:
-        from training.mini import launch
-
-        from evaluation.mini import launch as evaluate_mini
-        launch(lang)
-        return evaluate_mini(lang)
     return a.out / f"{stage}.html"
 
 
 def window():
-    from sample import generate
-    generate()
     app = tk.Tk()
     app.title("SYS819 Vision · Naova")
     app.resizable(False, False)
@@ -157,6 +152,15 @@ def window():
     def refresh(event=None):
         kind = source.current()
         folder.set("")
+        if kind == 0:
+            for widget in (entry, button):
+                widget.configure(state="disabled")
+            for i, check in enumerate(checks):
+                check.configure(text=ACTIONS[i], state="normal")
+                check.pack(anchor="w", pady=2, **({"after": checks[i - 1]} if i else {}))
+                selected[i].set(True)
+            hint.set("Nouveau tirage de 30 images à chaque lancement. Rapports dans results/demo_torso21.")
+            return
         for widget in (entry, button):
             widget.configure(state="normal" if kind in (1, 3) else "disabled")
         for i, flag in enumerate(selected):
@@ -190,26 +194,11 @@ def window():
 
         checks[0].configure(state="normal")
         if kind >= 5:
-            checks[0].configure(
-                text=(
-                    "Évaluer le mini-modèle sur CPU"
-                    if kind == 7
-                    else "Lire les CSV locaux (si disponibles)"
-                )
-            )
+            checks[0].configure(text="Lire les CSV locaux (si disponibles)")
             checks[1].configure(text="Relancer sur Colab GPU", state="normal")
             checks[2].pack_forget()
-            if kind == 7:
-                checks[1].pack_forget()
-            else:
-                checks[1].pack(anchor="w", pady=2, after=checks[0])
-            hint.set(
-                [
-                    "Test M0 à six classes. Déposer les trois archives sur Colab (30,5 Go).",
-                    "Seuil 0,25. Le recalcul utilise M0 et les détections YOEO enregistrées. Fichiers privés requis dans Colab.",
-                    "Les poids de la démo sont nécessaires. Lance d’abord le test CPU dans la démo synthétique.",
-                ][kind - 5]
-            )
+            checks[1].pack(anchor="w", pady=2, after=checks[0])
+            hint.set("Les expériences complètes utilisent les archives sur Colab.")
         elif kind == 4:
             checks[0].configure(text="Entraîner YOLO26s ou reprendre M0")
             checks[1].pack_forget()
@@ -236,11 +225,6 @@ def window():
             checks[3].pack(anchor="w", pady=2, after=checks[2])
             hint.set(
                 "Données brutes sur Drive. Le montage donne accès à tout le Drive. La dernière case lance 36 époques sur GPU dans une nouvelle expérience."
-            )
-        elif kind == 0:
-            checks[3].pack(anchor="w", pady=2, after=checks[2])
-            hint.set(
-                "18 images pour entraîner, 6 pour valider et 6 pour tester. Les poids déjà entraînés sont réutilisés. Voir results pour chaque rapport."
             )
         else:
             checks[3].pack_forget()
@@ -287,15 +271,7 @@ def window():
             return
         launch.configure(state="disabled")
         status.set("En cours · " + " → ".join(c.cget("text") for c in checks[:stage]))
-        if kind == 7 and not (ROOT / "results/mini_training/weights/best.pt").is_file():
-            launch.configure(state="normal")
-            status.set("Sélectionne Petit lot et coche Entraîner et tester pour créer les poids.")
-            return
-        if kind == 7:
-            from evaluation.mini import launch as evaluate_mini
-
-            job = pool.submit(evaluate_mini, lang)
-        elif kind in (5, 6):
+        if kind in (5, 6):
             from evaluation.main import report
 
             job = pool.submit(

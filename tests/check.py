@@ -7,7 +7,8 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from common import options
+from types import SimpleNamespace
+from torso_demo import DEMO_POOL, run as demo
 from data_control.main import main as control
 from data_cleaning.main import main as clean
 from data_preparation.main import main as prepare
@@ -15,26 +16,18 @@ from data_preparation.main import main as prepare
 
 def run():
     with tempfile.TemporaryDirectory() as tmp:
-        a = options(1)
-        a.out = Path(tmp)
-        a.lang = "en"
-        control(a)
-        a.stage = 2
-        clean(a)
-        a.stage = 3
-        prepare(a)
-        prepare(a)
-        with (a.out / "split.csv").open(encoding="utf-8-sig") as stream:
+        out = demo(output=Path(tmp), lang="en", stage=3).parent
+        with (out / "split.csv").open(encoding="utf-8-sig") as stream:
             rows = list(csv.DictReader(stream))
-        assert len(rows) == 30
-        assert len({(r["video"], r["target"]) for r in rows}) == 10
         assert {r["target"] for r in rows} == {"train", "val", "test"}
-        assert len(list(a.out.glob("yolo_*/**/labels/*.txt"))) == 30
-        a.root = a.out / "fixture"
-        a.data = a.root / "DATASETS/TORSO_21/data"
-        src = ROOT / "sample_data/reality/train"
+        assert 0 < len(rows) <= 30
+        assert len(list(out.glob("yolo_*/**/labels/*.txt"))) == len(rows)
+        root = out / "fixture"
+        a = SimpleNamespace(root=root, data=root / "DATASETS/TORSO_21/data",
+                            out=out, lang="en", threshold=6)
+        src = DEMO_POOL
         frames = yaml.safe_load((src / "annotations.yaml").read_bytes())["images"]
-        names = sorted(frames)[:30]
+        names = [Path(row["image"]).name for row in rows][:30]
         for source, split, subset in [
             ("reality", "train", names[:21]),
             ("reality", "test", names[21:27]),
@@ -69,9 +62,9 @@ def run():
                     if r["group"] == "simulation" and r["target"] == "train"
                 ]
             )
-            == 3
+            == len(names[27:])
         )
-        assert len(rows) == 30
+        assert len(rows) == len(names)
         print("OK")
 
 

@@ -2,7 +2,7 @@
 
 [Français](data.fr.md) · [Back to the project](../README.md)
 
-The synthetic demo works offline without TORSO-21. To try the image audit on real robot footage, start with the original test subset. The [Hamburg Bit-Bots repository](https://github.com/bit-bots/TORSO_21_dataset#download-dataset-and-labels) contains the download script. The images and annotations are hosted on the [Bit-Bots data server](https://data.bit-bots.de/TORSO-21/).
+The demo uses the 120 TORSO-21 images included in this repository. To try the image audit on real robot footage, start with the original test subset. The [Hamburg Bit-Bots repository](https://github.com/bit-bots/TORSO_21_dataset#download-dataset-and-labels) contains the download script. The images and annotations are hosted on the [Bit-Bots data server](https://data.bit-bots.de/TORSO-21/).
 
 ## Try real images
 

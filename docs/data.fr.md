@@ -2,7 +2,7 @@
 
 [English](data.md) · [Retour au projet](../README.fr.md)
 
-La démo synthétique fonctionne sans télécharger TORSO-21. Pour essayer le contrôle sur de vraies images, je conseille de commencer par le jeu de test d’origine. Les Hamburg Bit-Bots fournissent le script sur [leur dépôt GitHub](https://github.com/bit-bots/TORSO_21_dataset#download-dataset-and-labels) et les images annotées sur [leur serveur](https://data.bit-bots.de/TORSO-21/).
+La démo utilise les 120 images TORSO-21 incluses dans le dépôt. Pour essayer le contrôle sur de vraies images, je conseille de commencer par le jeu de test d’origine. Les Hamburg Bit-Bots fournissent le script sur [leur dépôt GitHub](https://github.com/bit-bots/TORSO_21_dataset#download-dataset-and-labels) et les images annotées sur [leur serveur](https://data.bit-bots.de/TORSO-21/).
 
 ## Essayer le contrôle sur des images réelles
 

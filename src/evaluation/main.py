@@ -39,9 +39,9 @@ def report(folder, lang="fr", comparison=False, mini=False, historical=True):
         title = "05 — " + ("Mini YOLO26s" if mini else "M0 · TORSO-21")
         note = (
             (
-                "6 test images · CPU demo only"
+                "CPU demo · held-out images"
                 if en
-                else "6 images de test · Essai technique du modèle de démonstration"
+                else "Images de test · Essai technique du modèle de démonstration"
             )
             if mini
             else (
