@@ -43,7 +43,7 @@ def run(test_folder, output, lang):
         sample_images.mkdir(parents=True)
         for name in names:
             shutil.copyfile(images / name, sample_images / name)
-        copy = f"{Path(names[0]).stem}-demo-copy{Path(names[0]).suffix}"
+        copy = f"zz-demo-copy-{names[0]}"
         shutil.copyfile(sample_images / names[0], sample_images / copy)
         selected = {name: frames[name] for name in names}
         selected[copy] = frames[names[0]]
