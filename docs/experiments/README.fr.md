@@ -20,6 +20,8 @@ Sur dix essais de 2 500 itérations, j’ai conservé la répartition de plus fa
 
 Pour les intersections, la largeur et la hauteur des boîtes valent respectivement 5 % de la largeur et de la hauteur de l’image. Pour les autres classes, j’ai utilisé les coordonnées extrêmes des points annotés. J’ai entraîné YOLO26s avec des entrées de 640 × 640 pixels et des lots de huit images.
 
+Sur Google Colab, j’ai repris les poids de YOLO26s préentraîné sur COCO. J’ai arrêté l’entraînement après 36 époques et conservé les poids de la 26ᵉ époque, qui donnaient la meilleure mAP50–95 en validation.
+
 | Classe | Précision | Rappel | AP50 | AP50–95 |
 | --- | ---: | ---: | ---: | ---: |
 | Balle | 95,6 % | 91,8 % | 95,4 % | 77,4 % |

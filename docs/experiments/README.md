@@ -20,6 +20,8 @@ I kept the lowest-cost assignment across ten simulated annealing runs of 2,500 i
 
 I centered a box on each annotated intersection, using 5% of the image width and height for its respective dimensions. For other classes I used the outermost annotated points. I trained YOLO26s at 640 × 640 pixels with a batch size of eight.
 
+I fine-tuned YOLO26s from COCO weights on Google Colab. I stopped after 36 epochs and kept the checkpoint from epoch 26, which had the highest validation mAP50–95.
+
 | Class | Precision | Recall | AP50 | AP50–95 |
 | --- | ---: | ---: | ---: | ---: |
 | Ball | 95.6% | 91.8% | 95.4% | 77.4% |
