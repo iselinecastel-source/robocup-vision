@@ -1,6 +1,9 @@
 # RoboCup Vision
 
-**Détection d’objets pour les robots de soccer de Naova** · [English](README.md) · [Expériences](docs/experiments/README.fr.md) · [Essayer le projet](#essayer-le-projet)
+**Détection d’objets pour les robots de soccer de Naova** · [English](README.md) · [Expériences](docs/experiments/README.fr.md)
+
+> **[Lancer la démo locale](#lancer-la-démo)**
+> Contrôlez un petit lot d’images synthétiques, repérez un doublon et préparez les données au format YOLO. Les rapports HTML s’ouvrent dans le navigateur. Python suffit pour démarrer, sans GPU ni téléchargement de données.
 
 Naova est un club de robotique de l’ÉTS de Montréal qui développe des robots humanoïdes pour jouer au soccer. Quand j’ai rejoint l’équipe vision, le club commençait à passer du NAO V6 au Booster K1. Comme nous n’avions pas accès aux poids du modèle fourni par le fabricant, nous ne pouvions pas reprendre son entraînement avec nos propres images.
 
@@ -39,7 +42,7 @@ Sur la caméra haute, les deux modèles retrouvent presque autant de balles. Sur
 
 [Voir les trois expériences, les résultats par classe et les limites](docs/experiments/README.fr.md)
 
-## Essayer le projet
+## Lancer la démo
 
 Utiliser Python 3.10 ou une version plus récente avec Tkinter. Dans un environnement virtuel, à la racine du dépôt, exécuter les commandes suivantes.
 

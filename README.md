@@ -1,6 +1,9 @@
 # RoboCup Vision
 
-**Object detection for Naova’s humanoid soccer robots** · [Français](README.fr.md) · [Experiments](docs/experiments/README.md) · [Run the demo](#run-the-demo)
+**Object detection for Naova’s humanoid soccer robots** · [Français](README.fr.md) · [Experiments](docs/experiments/README.md)
+
+> **[Run the local demo](#run-the-demo)**
+> Audit a small set of synthetic images, find a duplicate and prepare the data in YOLO format. Open the HTML reports in your browser. The basic demo requires Python and runs without a GPU or a dataset download.
 
 Naova is a student robotics club at ÉTS Montréal whose humanoid robots play soccer at RoboCup. When I joined the vision team, the club was moving from the NAO V6 to the Booster K1. Without access to the factory detector’s weights, we couldn’t fine-tune it on our own footage.
 

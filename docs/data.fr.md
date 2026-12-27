@@ -7,7 +7,7 @@ La démo synthétique fonctionne sans télécharger TORSO-21. Pour essayer le co
 ## Essayer le contrôle sur des images réelles
 
 1. Télécharger [reality/test.zip](https://data.bit-bots.de/TORSO-21/reality/test.zip) et extraire l’archive en dehors du projet. Prévoir de la place pour le ZIP et les fichiers extraits.
-2. Suivre les [instructions d’installation](../README.fr.md#essayer-le-projet), puis lancer `python main.py` depuis le dossier `robocup-vision`.
+2. Suivre les [instructions d’installation](../README.fr.md#lancer-la-démo), puis lancer `python main.py` depuis le dossier `robocup-vision`.
 3. Choisir **Dossier d’images**, cliquer sur **Parcourir…** et sélectionner le dossier extrait `test/images`. Cela évite d’inclure les masques de segmentation.
 4. Cocher **Contrôler les données** et cliquer sur **Lancer**. Pour obtenir la liste des fichiers lisibles sans doublons exacts, cocher aussi **Sélectionner les images uniques (CSV)**. Le programme conserve les originaux et enregistre les rapports dans `results/`. Ce mode ne lit pas les annotations.
 
