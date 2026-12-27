@@ -1,0 +1,32 @@
+# Local environments and editors
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.vscode/
+.idea/
+.DS_Store
+# Private inputs, reports, notebooks and trained models
+sample_data/
+data/
+datasets/
+results/
+runs/
+*.ipynb
+*.csv
+*.zip
+*.pt
+*.pth
+*.onnx
+*.jpg
+*.png
+*.jpeg
+*.log
+*.pdf
+*.yaml
+*.json
+.env*
+*.key
+*.pem
+credentials*
+token*
