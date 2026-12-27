@@ -3,7 +3,7 @@
 **Détection d’objets pour les robots de soccer de Naova** · [English](README.md) · [Expériences](docs/experiments/README.fr.md)
 
 > **[Lancer la démo locale](#lancer-la-démo)**
-> Contrôlez un petit lot d’images synthétiques, repérez un doublon et préparez les données au format YOLO. Les rapports HTML s’ouvrent dans le navigateur. Python suffit pour démarrer, sans GPU ni téléchargement de données.
+> Testez le nettoyage et la préparation YOLO sur **30 vraies images de TORSO-21**. Le contrôle et l’export fonctionnent sur CPU et produisent des rapports HTML.
 
 Naova est un club de robotique de l’ÉTS de Montréal qui développe des robots humanoïdes pour jouer au soccer. Quand j’ai rejoint l’équipe vision, le club commençait à passer du NAO V6 au Booster K1. Comme nous n’avions pas accès aux poids du modèle fourni par le fabricant, nous ne pouvions pas reprendre son entraînement avec nos propres images.
 
@@ -44,6 +44,19 @@ Sur la caméra haute, les deux modèles retrouvent presque autant de balles. Sur
 
 ## Lancer la démo
 
+### Sur de vraies images de TORSO-21
+
+Télécharger le [jeu de test réel officiel](https://data.bit-bots.de/TORSO-21/reality/test.zip), l’extraire, puis installer les dépendances depuis le dossier du projet et indiquer le chemin du dossier extrait qui contient `images/` et `annotations.yaml`.
+
+```bash
+python -m pip install -r requirements.txt
+python src/torso_demo.py "/chemin/vers/test"
+```
+
+Le script tire au hasard **30 séquences**, puis une image annotée par séquence, avec une graine fixe pour reproduire le tirage. Il ajoute une copie exacte pour tester la détection des doublons, puis lance le contrôle, le nettoyage et l’export YOLO. Ouvrir `results/demo_torso21/3.html` pour voir la répartition obtenue.
+
+### Aperçu sans télécharger d’images
+
 Le programme dessine **30 images de terrain de soccer** avec des robots, des balles, des poteaux et des intersections, puis crée leurs annotations. Les positions des robots et des balles varient selon un tirage à graine fixe, ce qui donne les mêmes images à chaque génération. Le lot est entièrement synthétique.
 
 Une copie exacte est ajoutée pour tester le nettoyage. Après détection du doublon, il reste **18 images pour l’entraînement, 6 pour la validation et 6 pour le test**.
@@ -63,9 +76,9 @@ Pour entraîner et tester le mini-modèle sur CPU, installer `python -m pip inst
 
 ## Accès aux données et aux poids
 
-La démo fonctionne sans demander d’accès. Pour reproduire les expériences, vous pouvez télécharger [TORSO-21 auprès des Hamburg Bit-Bots](https://github.com/bit-bots/TORSO_21_dataset) et suivre le [guide de préparation](docs/data.fr.md).
+La démo fonctionne sans demander d’accès à mes fichiers. Pour reproduire les expériences, vous pouvez télécharger [TORSO-21 auprès des Hamburg Bit-Bots](https://github.com/bit-bots/TORSO_21_dataset) et suivre le [guide de préparation](docs/data.fr.md).
 
-Pour obtenir les données préparées ou les poids de M0, vous pouvez me contacter via [mon profil GitHub](https://github.com/iselinecastel-source).
+Pour demander l’accès à l’intégralité du jeu de données préparé pour le projet ou aux poids de M0, vous pouvez me contacter via [mon profil GitHub](https://github.com/iselinecastel-source).
 
 ## Explorer le code
 

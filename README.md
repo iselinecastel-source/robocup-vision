@@ -3,7 +3,7 @@
 **Object detection for Naova’s humanoid soccer robots** · [Français](README.fr.md) · [Experiments](docs/experiments/README.md)
 
 > **[Run the local demo](#run-the-demo)**
-> Audit a small set of synthetic images, find a duplicate and prepare the data in YOLO format. Open the HTML reports in your browser. The basic demo requires Python and runs without a GPU or a dataset download.
+> Run the cleaning and YOLO preparation pipeline on **30 real TORSO-21 images**. The audit and export run on CPU and produce HTML reports.
 
 Naova is a student robotics club at ÉTS Montréal whose humanoid robots play soccer at RoboCup. When I joined the vision team, the club was moving from the NAO V6 to the Booster K1. Without access to the factory detector’s weights, we couldn’t fine-tune it on our own footage.
 
@@ -44,6 +44,19 @@ Both models found nearly the same number of balls on the upper camera. On the lo
 
 ## Run the demo
 
+### On real TORSO-21 images
+
+Download and extract the [official real-world test subset](https://data.bit-bots.de/TORSO-21/reality/test.zip). Install the requirements from this repository and pass the extracted directory that contains `images/` and `annotations.yaml`.
+
+```bash
+python -m pip install -r requirements.txt
+python src/torso_demo.py "/path/to/test" --lang en
+```
+
+The script randomly samples **30 sequences** and one annotated image per sequence, using a fixed seed to reproduce the selection. It adds one exact copy to exercise duplicate detection, then runs the audit, cleaning and YOLO export. Open `results/demo_torso21/3.html` to see the resulting split.
+
+### Preview without an image download
+
 The program draws **30 soccer field images** with robots, balls, goalposts and field intersections, then generates their annotations. Robot and ball positions vary using fixed random seeds, so each generation produces the same synthetic images.
 
 An exact copy is added to test duplicate detection. After deduplication, **18 images go to training, 6 to validation and 6 to testing**.
@@ -61,9 +74,9 @@ For CPU training and evaluation, install `python -m pip install -r requirements-
 
 ## Data and model access
 
-The demo requires no access request. To reproduce the experiments, download [TORSO-21 from Hamburg Bit-Bots](https://github.com/bit-bots/TORSO_21_dataset) and follow the [setup guide](docs/data.md).
+The demo requires no access to my files. To reproduce the experiments, download [TORSO-21 from Hamburg Bit-Bots](https://github.com/bit-bots/TORSO_21_dataset) and follow the [setup guide](docs/data.md).
 
-To request the prepared datasets or M0 weights, contact me through [my GitHub profile](https://github.com/iselinecastel-source).
+To request access to the full prepared project dataset or to the M0 weights, contact me through [my GitHub profile](https://github.com/iselinecastel-source).
 
 ## Explore the code
 
