@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="264" viewBox="0 0 1040 264" font-family="Arial, Helvetica, sans-serif"><rect width="1040" height="264" rx="22" fill="#faf7ff"/>
+<text x="30" y="40" fill="#291646" font-size="25" font-weight="600">TORSO-21   /   Garder les images similaires ensemble</text>
+<text x="30" y="81" fill="#ab2166" font-size="22" font-weight="600">Avant · 316 paires entre ensembles</text>
+<rect x="30" y="98" width="220" height="116" rx="11" fill="#ebe4fc"/>
+<text x="44" y="124" fill="#49355b" font-size="18" font-weight="600">Entraînement</text>
+<rect x="44" y="138" width="91" height="61" rx="7" fill="#693bb5"/>
+<text x="73" y="177" fill="white" font-size="25" font-weight="600">A1</text>
+<rect x="143" y="138" width="91" height="61" rx="7" fill="#fff"/>
+<text x="172" y="177" fill="#675777" font-size="25" font-weight="600">B1</text>
+<rect x="265" y="98" width="220" height="116" rx="11" fill="#fbe1ec"/>
+<text x="279" y="124" fill="#49355b" font-size="18" font-weight="600">Test</text>
+<rect x="279" y="138" width="91" height="61" rx="7" fill="#693bb5"/>
+<text x="308" y="177" fill="white" font-size="25" font-weight="600">A2</text>
+<rect x="378" y="138" width="91" height="61" rx="7" fill="#fff"/>
+<text x="407" y="177" fill="#675777" font-size="25" font-weight="600">C1</text>
+<text x="538" y="81" fill="#6135ac" font-size="22" font-weight="600">Après · 0 paire entre ensembles</text>
+<rect x="538" y="98" width="220" height="116" rx="11" fill="#ebe4fc"/>
+<text x="552" y="124" fill="#49355b" font-size="18" font-weight="600">Entraînement</text>
+<rect x="552" y="138" width="91" height="61" rx="7" fill="#693bb5"/>
+<text x="581" y="177" fill="white" font-size="25" font-weight="600">A1</text>
+<rect x="651" y="138" width="91" height="61" rx="7" fill="#693bb5"/>
+<text x="680" y="177" fill="white" font-size="25" font-weight="600">A2</text>
+<rect x="773" y="98" width="220" height="116" rx="11" fill="#ebe4fc"/>
+<text x="787" y="124" fill="#49355b" font-size="18" font-weight="600">Test</text>
+<rect x="787" y="138" width="91" height="61" rx="7" fill="#fff"/>
+<text x="816" y="177" fill="#675777" font-size="25" font-weight="600">B1</text>
+<rect x="886" y="138" width="91" height="61" rx="7" fill="#fff"/>
+<text x="915" y="177" fill="#675777" font-size="25" font-weight="600">C1</text>
+<text x="30" y="245" fill="#58456e" font-size="17" font-weight="400">Schéma · A1 et A2 se ressemblent. Les totaux portent sur les paires détectées parmi les images réelles.</text>
+</svg>

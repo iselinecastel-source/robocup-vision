@@ -1,47 +1,51 @@
 # RoboCup Vision
 
-**Détection d’objets pour les robots de soccer** · [English](README.md) · [Essayer le projet](#essayer-le-projet) · [Données et Colab](docs/data.md)
+**Détection d’objets pour les robots de soccer de Naova** · [English](README.md) · [Expériences](docs/experiments/README.fr.md) · [Essayer le projet](#essayer-le-projet)
 
-Au sein de l’équipe vision de Naova à l’ÉTS, j’ai entraîné un modèle YOLO26s que j’ai appelé **M0**. Lorsque le robot dribble, la balle peut occuper une grande partie de l’image. À l’autre bout du terrain, elle ne mesure parfois que quelques pixels. J’ai voulu savoir dans quel cas l’écart entre M0 et [YOEO](https://github.com/bit-bots/YOEO) était le plus marqué.
+Naova est un club de robotique de l’ÉTS de Montréal qui développe et programme des robots humanoïdes pour jouer au soccer. Lors d’un match de RoboCup, les robots prennent leurs décisions sans aide humaine. Par exemple, pour faire une passe, le robot doit repérer la balle, ses coéquipiers et les adversaires qui pourraient intercepter la passe.
 
-![Rappel sur 423 balles de SPL et HULKs. Pour les plus petites, M0 atteint 78,8 % et YOEO 32,5 %. Pour les plus grandes, les rappels atteignent 97,4 % et 87,8 %.](docs/figures/rappel-balle.svg)
+Quand j’ai rejoint l’équipe vision, le club utilisait des NAO V6 et commençait sa transition vers le Booster K1. Le fabricant du K1 fournissait un modèle de vision dont nous n’avions pas les poids. Si le robot confondait une personne avec un joueur, nous ne pouvions pas reprendre l’entraînement avec nos propres images pour corriger cette erreur.
 
-**Sur les 80 plus petites balles, M0 en retrouve 63 et YOEO 26.** Sur les 115 plus grandes, M0 en retrouve 112 et YOEO 101. En regardant uniquement le rappel moyen, je serais passée à côté de cette différence.
+Dans le cadre du cours SYS819, j’ai entraîné **M0**, un modèle YOLO26s que le club pourra adapter à ses besoins. J’ai aussi développé des programmes en Python pour contrôler de nouvelles bases, préparer les annotations et évaluer les modèles.
 
-<details>
-<summary>Comment j’ai réparti les balles selon leur taille</summary>
+## Pourquoi le nettoyage m’a pris plus de temps que l’entraînement
 
-J’ai divisé la surface de chaque boîte par celle de l’image. J’ai formé quatre groupes à partir des 459 balles annotées, puis j’ai retiré les 36 balles filmées par une caméra extérieure. Cela explique les différences d’effectif entre les groupes. Dans le premier groupe, la boîte occupe au plus 0,42 % de l’image. Le cadrage et la partie visible de la balle influencent sa taille apparente. Il reste à faire des essais à des distances connues.
+Au départ, je voulais comparer l’apprentissage supervisé et semi-supervisé. En parcourant les images de [TORSO-21](https://github.com/bit-bots/TORSO_21_dataset), j’ai constaté que des images presque identiques pouvaient se retrouver dans l’entraînement et le test. J’ai consacré l’essentiel du projet à la préparation des données et limité l’entraînement à l’apprentissage supervisé.
 
-| Groupe | Balles annotées | Détections de M0 | Détections de YOEO |
-| --- | ---: | ---: | ---: |
-| Q1 · les plus petites | 80 | 63 | 26 |
-| Q2 | 114 | 95 | 65 |
-| Q3 | 114 | 110 | 97 |
-| Q4 · les plus grandes | 115 | 112 | 101 |
+![Deux images similaires A1 et A2 passent dans le même ensemble. Le nombre de paires détectées entre ensembles passe de 316 à zéro.](docs/figures/groupes.svg)
 
-</details>
+**Repérer les images similaires.** Sur 15 464 fichiers, je n’ai trouvé aucun doublon exact avec SHA-256. Pourtant, deux images consécutives d’une vidéo peuvent se ressembler même si la balle s’est déplacée de quelques pixels. J’ai calculé une empreinte dHash par image et enregistré les empreintes pour éviter de les recalculer à chaque essai. Parmi les 10 464 images réelles, j’ai repéré 1 333 paires similaires, dont 316 réparties entre l’entraînement et le test.
 
-## Mon travail
+**Conserver les images et répartir les séquences.** J’ai regroupé les images selon leur séquence d’origine, puis relié les séquences qui avaient des images similaires. Lors de mon premier essai, un seul groupe représentait 57,1 % du test. J’ai utilisé le recuit simulé pour répartir les 35 groupes en tenant compte du nombre d’images et de la fréquence de chaque classe. La part du plus grand groupe du test est passée à 26,4 %. Les 5 000 images simulées ont servi uniquement à l’entraînement.
 
-**1. Limiter les fuites de données.** Dans TORSO-21, j’ai repéré **316 paires d’images similaires** à cheval sur les ensembles d’entraînement et de test. J’ai regroupé les images selon leur séquence vidéo et leur empreinte dHash, avec un seuil de 6 bits différents sur 64. Après répartition des groupes par recuit simulé, **aucune paire répondant à ce critère** ne se retrouvait dans deux ensembles différents. J’ai réservé les 5 000 images simulées à l’entraînement.
+**Corriger les annotations.** Mon programme a recadré 3 834 boîtes qui dépassaient les bords des images et écarté 10 annotations invalides. Pour les intersections, je disposais uniquement d’un point. J’ai centré sur chacun de ces points une boîte proportionnelle aux dimensions de l’image. Au total, j’ai conservé **115 043 objets annotés**.
 
-**2. Entraîner un détecteur sur six classes.** J’ai converti au format YOLO les annotations de la balle, des robots, des poteaux et des intersections en L, T et X. Sur Colab, je suis partie des poids de YOLO26s préentraîné sur COCO. Après 36 époques, j’ai conservé les poids de la 26ᵉ époque, qui donnaient la meilleure mAP50–95 en validation.
+[Contrôle des images](src/data_control/main.py) · [Nettoyage](src/data_cleaning/main.py) · [Répartition et export YOLO](src/data_preparation/main.py)
 
-**3. Comparer les modèles sur d’autres matchs.** M0 et YOEO avaient tous les deux été entraînés sur TORSO-21, avec des répartitions potentiellement différentes. J’ai vérifié dans CVAT les annotations de 1 015 images de SPL, de HULKs et de l’Open Research Challenge. J’ai comparé les trois classes communes avec un seuil de confiance de 0,25 et une IoU minimale de 0,50.
+## Résultats sur TORSO-21
 
-## Résultats
+J’ai repris les poids de YOLO26s préentraîné sur COCO pour détecter la balle, les robots, les poteaux et les intersections en L, T et X. Sur Google Colab, j’ai arrêté l’entraînement après 36 époques et conservé les poids de la 26ᵉ époque, qui donnaient la meilleure mAP50–95 en validation.
 
-| Jeu de test | Mesure | M0 | YOEO |
-| --- | --- | ---: | ---: |
-| TORSO-21 · 1 539 images réelles · six classes | mAP50 | **87,1 %** | — |
-| TORSO-21 · même test | mAP50–95 | **53,7 %** | — |
-| Autres matchs · 1 015 images · trois classes | Précision moyenne | **83,3 %** | 66,8 % |
-| Autres matchs · même test | Rappel moyen | **79,4 %** | 38,1 % |
+| Test sur 1 539 images réelles | Précision | Rappel | mAP50 | mAP50–95 |
+| --- | ---: | ---: | ---: | ---: |
+| M0 · moyenne sur six classes | 89,2 % | 79,0 % | **87,1 %** | 53,7 % |
 
-La mAP diminue lorsque l’on exige un recouvrement plus précis des boîtes. Pour les intersections, j’ai construit les boîtes de référence à partir de points annotés. Si le robot devait s’en servir pour se localiser, je mesurerais aussi la distance en pixels entre le centre de la boîte prédite et le point annoté.
+Les résultats diminuent quand on exige que les boîtes prédites recouvrent plus précisément les références. Pour les intersections, je mesurerais aussi la distance entre le centre prédit et le point annoté. C’est cette position qui servirait au robot pour se localiser.
 
-> **Limites de la comparaison** · J’ai corrigé les prédictions de M0 dans CVAT. Sur 3 102 boîtes de référence, 76,5 % ont conservé la classe et les coordonnées proposées par M0 à 0,01 pixel près. Cela peut l’avantager. De plus, le même seuil de confiance ne garantit pas le même compromis pour les deux modèles. Je voudrais refaire la comparaison avec des annotations indépendantes et mesurer le temps de traitement sur le Booster K1 avant les essais sur le terrain.
+## Détection de la balle sur les images de Naova
+
+Après le projet, j’ai retrouvé des annotations datant de 2023 dans les archives du club. J’ai comparé M0 à [YOEO](https://github.com/bit-bots/YOEO) sur les 1 361 images référencées par les deux caméras, avec un seuil de confiance de 0,25 et une IoU minimale de 0,50.
+
+| Caméra | Précision M0 | Précision YOEO | Rappel M0 | Rappel YOEO |
+| --- | ---: | ---: | ---: | ---: |
+| Haute · 275 images | 90,9 % | 86,8 % | 90,9 % | 90,1 % |
+| Basse · 1 086 images | **94,0 %** | 84,8 % | **98,4 %** | 95,3 % |
+
+Sur la caméra haute, les deux modèles retrouvent presque autant de balles. Sur la caméra basse, l’écart le plus marqué concerne les faux positifs. J’en ai compté **67 pour M0 et 180 pour YOEO** avec les annotations disponibles.
+
+Certaines boîtes de référence sont décalées. Ces résultats restent provisoires. Avant d’envisager de remplacer le modèle du fabricant, il faudra comparer les deux modèles sur les mêmes images et mesurer le temps de traitement sur le Booster K1.
+
+[Consulter les trois expériences, les résultats par classe et les limites](docs/experiments/README.fr.md)
 
 ## Essayer le projet
 

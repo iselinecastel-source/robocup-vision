@@ -1,47 +1,51 @@
 # RoboCup Vision
 
-**Object detection for humanoid soccer robots** · [Français](README.fr.md) · [Run the demo](#run-the-demo) · [Explore the code](#explore-the-code)
+**Object detection for Naova’s humanoid soccer robots** · [Français](README.fr.md) · [Experiments](docs/experiments/README.md) · [Run the demo](#run-the-demo)
 
-I trained **M0**, a YOLO26s detector, for the Naova vision team at ÉTS Montréal. A robot looking down at its feet sees a very different ball from one looking across the field. I wanted to know where my model gained the most over [Bit-Bots’ YOEO](https://github.com/bit-bots/YOEO).
+Naova is a student robotics club at ÉTS Montréal. Its humanoid robots play soccer autonomously at RoboCup. Before a robot passes the ball, it has to locate the ball, find a teammate and spot opponents who might intercept the pass.
 
-![Ball recall on 423 SPL and HULKs annotations. For the smallest balls M0 achieves 78.8% and YOEO 32.5%. For the largest, recall reaches 97.4% and 87.8%.](docs/figures/ball-recall.svg)
+When I joined the vision team, Naova was starting to transition from the NAO V6 to the Booster K1. We had no access to the weights of the K1’s factory detector. If the robot mistook a person on the field for a player, we couldn’t fine-tune that detector on our own footage.
 
-**M0 found 63 of the 80 smallest balls. YOEO found 26.** For the largest balls, the gap narrowed to 112 versus 101 out of 115. A single recall score would have hidden that difference.
+For my SYS819 project, I trained **M0**, a YOLO26s detector the club can adapt. I also wrote Python tools to audit new datasets, prepare annotations and evaluate models on match footage.
 
-<details>
-<summary>How I measured apparent size and checked the comparison</summary>
+## Why preparing the data took longer than training
 
-I divided each annotated ball’s bounding-box area by the image area. I defined quartiles on all 459 balls, then excluded 36 from external cameras to focus on robot-mounted cameras. This explains the unequal group sizes. In Q1, each box occupied at most 0.42% of the image. Apparent size also depends on framing and occlusion, so it cannot establish distance by itself.
+I originally planned to compare supervised and semi-supervised learning. While reviewing [TORSO-21](https://github.com/bit-bots/TORSO_21_dataset), I found nearly identical frames on both sides of the train/test split. I spent most of the project preparing the data and limited training to supervised learning.
 
-| Group | Annotated balls | M0 detections | YOEO detections |
-| --- | ---: | ---: | ---: |
-| Q1 · smallest | 80 | 63 | 26 |
-| Q2 | 114 | 95 | 65 |
-| Q3 | 114 | 110 | 97 |
-| Q4 · largest | 115 | 112 | 101 |
+![Similar frames A1 and A2 are assigned together. Flagged real-image pairs spanning splits drop from 316 to zero.](docs/figures/groups.svg)
 
-</details>
+**Finding similar frames.** SHA-256 found no identical files among 15,464 images. But two successive video frames can look almost identical even when the ball moves a few pixels. I computed a dHash fingerprint for each image and cached it for later experiments. Among 10,464 real frames, I found 1,333 candidate pairs, including 316 spanning training and test.
 
-## What I built
+**Keeping the footage and splitting by sequence.** I grouped frames by their original video sequence and linked sequences that shared similar frames. In my first attempt, a single group accounted for 57.1% of the test set. I used simulated annealing to assign 35 groups while balancing image counts and class frequencies. The largest group’s share of the test set dropped to 26.4%. All 5,000 simulated images stayed in training.
 
-**1. A check for data leakage.** I found **316 pairs of similar frames** spanning the original TORSO-21 training and test sets. I linked frames by video sequence and dHash distance (at most 6 of 64 bits), then assigned whole groups to splits using simulated annealing. After reassignment, **zero pairs met that cross-split criterion**. I kept all 5,000 simulated images in training.
+**Repairing labels.** My program clipped 3,834 boxes to the image boundaries and discarded 10 invalid annotations. For field intersections, the dataset supplied only point coordinates. I converted each point into a centered box scaled to the image dimensions. The final dataset contained **115,043 labeled objects**.
 
-**2. A six-class detector.** I converted annotations into YOLO boxes for balls, robots, goalposts and L, T and X field intersections. I fine-tuned YOLO26s from COCO weights on Colab. Validation mAP50–95 peaked at epoch 26. I stopped after 36 epochs and kept the best checkpoint.
+[Image audit](src/data_control/main.py) · [Cleaning](src/data_cleaning/main.py) · [Split assignment and YOLO export](src/data_preparation/main.py)
 
-**3. A comparison on other matches.** Both models had used TORSO-21 with potentially different splits. I reviewed 1,015 images from SPL, HULKs and the Open Research Challenge in CVAT, then compared the three shared classes at confidence 0.25 and IoU 0.50.
+## TORSO-21 results
 
-## Results
+I fine-tuned YOLO26s from COCO weights to detect balls, robots, goalposts and L, T and X field intersections. I stopped training on Google Colab after 36 epochs and kept the checkpoint from epoch 26, which had the highest validation mAP50–95.
 
-| Test set | Measure | M0 | YOEO |
-| --- | --- | ---: | ---: |
-| TORSO-21 · 1,539 real images · six classes | mAP50 | **87.1%** | — |
-| TORSO-21 · same test | mAP50–95 | **53.7%** | — |
-| Other matches · 1,015 images · three classes | Macro precision | **83.3%** | 66.8% |
-| Other matches · same test | Macro recall | **79.4%** | 38.1% |
+| Test on 1,539 real images | Precision | Recall | mAP50 | mAP50–95 |
+| --- | ---: | ---: | ---: | ---: |
+| M0 · six-class average | 89.2% | 79.0% | **87.1%** | 53.7% |
 
-The drop from mAP50 to mAP50–95 shows how much stricter box overlap requirements affect the scores. Field intersections illustrate why this matters. Their reference boxes were constructed around annotated points. For robot localization, I would also measure the pixel error between predicted and annotated centers.
+Scores dropped as the required overlap between predicted and reference boxes increased. For field intersections, I would also measure the pixel distance between the predicted center and the annotated point. That position is what the robot would use for localization.
 
-> **Evaluation limits** · I corrected M0 predictions in CVAT. Of 3,102 reference boxes, 76.5% retained M0’s class and coordinates within 0.01 pixel. That may favor M0. The same confidence threshold may also affect the two models differently. My next steps are independent annotation and a latency test on the Booster K1 before any field deployment.
+## Ball detection on Naova camera footage
+
+After the course, I found annotations dated 2023 in the club’s archives. I compared M0 with [Bit-Bots’ YOEO](https://github.com/bit-bots/YOEO) on all 1,361 images listed in the two camera label files, using a confidence threshold of 0.25 and a minimum IoU of 0.50.
+
+| Camera | M0 precision | YOEO precision | M0 recall | YOEO recall |
+| --- | ---: | ---: | ---: | ---: |
+| Upper · 275 images | 90.9% | 86.8% | 90.9% | 90.1% |
+| Lower · 1,086 images | **94.0%** | 84.8% | **98.4%** | 95.3% |
+
+On the upper camera, the two detectors found nearly the same number of balls. The clearest difference on the lower camera was the number of false positives. I counted **67 for M0 and 180 for YOEO** against the available labels.
+
+Some reference boxes are misplaced, so these results are preliminary. Before field deployment, I still need to compare M0 with the factory detector on the same images and measure inference time on the Booster K1.
+
+[See all three experiments, class-level results and limitations](docs/experiments/README.md)
 
 ## Run the demo
 
