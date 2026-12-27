@@ -32,12 +32,15 @@ def options(stage, argv=None):
     args = parser.parse_args(argv)
     args.root = args.root.resolve() if args.full else ROOT / "sample_data"
     args.data = args.root / "DATASETS/TORSO_21/data" if args.full else args.root
+    if args.full and not args.data.is_dir():
+        args.data = args.root / "data" if (args.root / "data").is_dir() else args.root
+        if not (args.data / "reality/train/images").is_dir():
+            parser.error("Expected data/reality/train/images")
     if not args.data.is_dir():
         parser.error(f"Source introuvable / Missing source: {args.data}")
-    args.out = (
-        args.out
-        or (args.root / "SYS819_exports" if args.full else ROOT / "results/demo")
-    ).resolve()
+    output_root = args.root.parent if args.data == args.root else args.root
+    default = output_root / "SYS819_exports" if args.full else ROOT / "results/demo"
+    args.out = (args.out or default).resolve()
     if args.out.is_relative_to(args.data.resolve()):
         parser.error(
             "Choisir une sortie hors des données / Output must be outside the input"

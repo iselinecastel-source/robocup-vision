@@ -10,7 +10,7 @@ J’ai comparé séparément les images réelles et simulées. Pour les images r
 
 Lors du premier essai, 40,1 % des images réelles d’entraînement contenaient un robot contre 23,3 % en test. J’ai cherché à équilibrer le nombre d’images et la proportion d’images contenant chaque classe. J’ai réservé les deux plus grands groupes à l’entraînement. Pour la validation et le test, j’ai pénalisé les répartitions comportant moins de cinq groupes ou un groupe représentant plus de 35 % des images.
 
-Sur dix essais de 2 500 itérations, j’ai conservé la répartition de plus faible coût. Le coût est passé de 2,655 à 0,1598. La version publique peut relire le CSV de cette répartition. Son optimiseur simplifié ne reproduit pas toutes les contraintes de l’expérience d’origine.
+J’ai testé plusieurs répartitions par recuit simulé. Pour refaire l’expérience, le programme reprend directement la répartition retenue.
 
 | Ensemble | Réelles | Simulées | Total |
 | --- | ---: | ---: | ---: |

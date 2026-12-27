@@ -10,7 +10,7 @@ I compared real frames separately from simulated frames. For real footage, I lin
 
 In my first split, 40.1% of real training frames contained a robot, compared with 23.3% of test frames. I optimized both image counts and the fraction of frames containing each class. I reserved the two largest groups for training and penalized validation or test splits with fewer than five groups or a single group exceeding 35% of the split.
 
-I kept the lowest-cost assignment across ten simulated annealing runs of 2,500 iterations. The cost fell from 2.655 to 0.1598. The public code can read the original assignment CSV when supplied. Its simplified optimizer does not reproduce every constraint of the research run.
+I tested several assignments using simulated annealing. To repeat the experiment, the program reuses the recorded split directly.
 
 | Split | Real | Simulated | Total |
 | --- | ---: | ---: | ---: |

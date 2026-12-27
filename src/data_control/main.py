@@ -132,6 +132,11 @@ def scan(a):
     folders = [("reality", "train")]
     if a.full:
         folders.extend([("reality", "test"), ("simulation", "train")])
+    public = a.full and not a.optimize and (a.data / "simulation/train/annotations.yaml").is_file()
+    if public:
+        import torso
+        manifest = torso.plan()
+        used = set()
     for source, split in folders:
         folder = a.data / source / split
         sim = source == "simulation"
@@ -140,15 +145,34 @@ def scan(a):
             if sim
             else folder / "annotations.yaml"
         )
-        frames = yaml.load(
-            ann.read_bytes(), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader)
-        )["images"]
+        if public:
+            frames = torso.selected(folder, f"{source}/{split}", manifest)
+        else:
+            frames = yaml.load(
+                ann.read_bytes(), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+            )["images"]
         names = {
             p.name
             for p in (folder / "images").iterdir()
             if p.suffix.lower()
             in {".jpg", ".jpeg", ".png", ".bmp", ".webp", ".tif", ".tiff"}
         }
+        if public:
+            # Keep the original file spelling for disk access.
+            chosen = {}
+            for original, frame in frames.items():
+                ident = torso.key(f"{source}/{split}/images/{original}")
+                variants = {original, original.replace(":", " "), original.replace(":", "_")}
+                candidates = variants.intersection(names)
+                if len(candidates) != 1 or ident not in manifest or ident in used:
+                    raise ValueError(f"Missing or ambiguous TORSO-21 frame: {original}")
+                actual = candidates.pop()
+                if actual in chosen:
+                    raise ValueError(f"Repeated image: {actual}")
+                chosen[actual] = (frame, ident)
+                used.add(ident)
+            names = set(chosen)
+            frames = {name: pair[0] for name, pair in chosen.items()}
         print(source, split, len(names), flush=True)
         frames = match_names(frames, names)
         for extra in frames.keys() - names:
@@ -184,9 +208,13 @@ def scan(a):
                     labels=labels,
                 )
             )
+            if public:
+                rows[-1]["m0_id"] = chosen[name][1]
             if len(rows) % 500 == 0:
                 save(cache_path, cache)
                 print(len(rows), flush=True)
+    if public and used != set(manifest):
+        raise ValueError(f"Incomplete TORSO-21 selection: {len(used)}/{len(manifest)}")
     save(cache_path, cache)
     return rows, issues
 

@@ -12,6 +12,9 @@ from common import match_names
 from common import options, load, table, report, CLASSES, SPLITS
 
 
+M0_COUNTS = (12382, 1543, 1539)
+
+
 def read_csv(path):
     with path.open(encoding="utf-8-sig", newline="") as f:
         return list(csv.DictReader(f))
@@ -85,7 +88,13 @@ def optimize(groups, targets=(0.70, 0.15, 0.15)):
 
 def assign(a, rows):
     groups = group_images(a, rows)
-    if a.full and not a.optimize:
+    if a.full and not a.optimize and any("m0_id" in row for row in rows):
+        import torso
+        manifest = torso.plan()
+        if len(rows) != len(manifest) or {r["m0_id"] for r in rows} != set(manifest):
+            raise ValueError("M0 selection mismatch after cleaning")
+        plan = {r["image"]: manifest[r["m0_id"]] for r in rows}
+    elif a.full and not a.optimize:
         # Pour M0, je reprends la répartition validée à la fin du projet.
         ref = read_csv(
             a.root
@@ -131,7 +140,7 @@ def main(a):
     total_groups = assign(a, rows)
     counts = [0] * 6
     targets = [sum(r["target"] == s for r in rows) for s in SPLITS]
-    if a.full and not a.optimize and targets != [12382, 1543, 1539]:
+    if a.full and not a.optimize and targets != list(M0_COUNTS):
         raise ValueError(f"Effectifs inattendus / Unexpected counts: {targets}")
     key = hashlib.sha256(repr(rows).encode()).hexdigest()[:12]
     dest = a.out / ("yolo_" + key)

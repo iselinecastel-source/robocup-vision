@@ -16,11 +16,11 @@ Pour entraîner M0, j’ai choisi [TORSO-21](https://github.com/bit-bots/TORSO_2
 
 Le nettoyage m’a demandé le plus de travail. Parmi les 15 464 images que j’ai retenues, je n’ai trouvé aucun doublon exact. Pourtant, dans **316 paires d’images très similaires**, une image servait à l’entraînement et l’autre au test. Je risquais de surestimer les performances de mon modèle.
 
-Pour conserver les images, je les ai regroupées par séquence vidéo et par similarité visuelle avec dHash. J’ai ensuite utilisé le recuit simulé pour répartir les groupes en tenant compte du nombre d’images et des classes présentes. Après ce tri, aucune des paires repérées ne se retrouvait dans deux ensembles différents.
+Pour conserver les images, je les ai regroupées par séquence vidéo et par similarité visuelle avec dHash. J’ai gardé chaque groupe dans un seul ensemble en veillant à équilibrer le nombre d’images et la présence de chaque classe. Après ce tri, aucune des paires repérées ne se retrouvait dans deux ensembles différents.
 
 J’ai aussi automatisé le contrôle des annotations. Mon programme a recadré 3 834 boîtes qui dépassaient de l’image et écarté 10 annotations invalides.
 
-[Télécharger TORSO-21 et tester le contrôle sur des images réelles](docs/data.fr.md)
+[Télécharger TORSO-21, préparer les données et entraîner sur Colab](docs/data.fr.md)
 
 ## Résultats sur TORSO-21
 

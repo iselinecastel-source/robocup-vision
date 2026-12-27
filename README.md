@@ -16,11 +16,11 @@ I trained M0 on [TORSO-21](https://github.com/bit-bots/TORSO_21_dataset), a data
 
 Preparing the data took the most time. I found no exact duplicates among the 15,464 images I selected. Yet **316 pairs of visually similar frames** spanned training and test sets. Evaluating M0 on scenes it had nearly seen before could inflate its scores.
 
-To keep the footage, I grouped frames by video sequence and visual similarity using dHash. I then used simulated annealing to balance image counts and class frequencies across splits. No flagged pair crossed the new split boundaries.
+To keep the footage, I grouped frames by video sequence and visual similarity using dHash. I kept each group in one split while balancing image counts and class frequencies. No flagged pair crossed the new split boundaries.
 
 I also automated annotation checks. My program clipped 3,834 boxes to the image boundaries and discarded 10 invalid annotations.
 
-[Download TORSO-21 and try the audit on real images](docs/data.md)
+[Download TORSO-21, prepare the data and train on Colab](docs/data.md)
 
 ## TORSO-21 results
 
@@ -57,7 +57,7 @@ For CPU training and evaluation, install `python -m pip install -r requirements-
 ## Explore the code
 
 - [Data audit](src/data_control/main.py) and [cleaning](src/data_cleaning/main.py) check annotations, compute fingerprints and preserve the original files.
-- [Split assignment](src/data_preparation/main.py) groups related frames and uses simulated annealing to balance image counts and class representation.
+- [Split assignment](src/data_preparation/main.py) keeps related frames together and checks for overlap between splits.
 - [Training](src/training/main.py), [evaluation](src/evaluation/main.py) and [YOEO integration](src/comparison/bitbots.py) support the research workflow.
 - [Colab notebook generation](src/remote.py) separates large GPU runs from local analysis. Research inputs are not distributed.
 
@@ -71,6 +71,7 @@ From the repository root, run these commands in order. The training check uses m
 ```bash
 python src/sample.py
 python tests/check.py
+python tests/check_public.py
 python -c "import main; main.run(0, '', 3, 'en')"
 python tests/check_training.py
 python tests/check_notebooks.py

@@ -11,6 +11,8 @@ def notebook(stage=1, lang="fr"):
         f: (ROOT / "src" / f).read_text(encoding="utf8")
         for f in [
             "common.py",
+            "torso.py",
+            "m0_split.tsv",
             "data_control/main.py",
             "data_cleaning/main.py",
             "data_preparation/main.py",
@@ -33,9 +35,11 @@ if stage==4:
         raise RuntimeError("GPU requis pour entraîner YOLO26s")
     subprocess.check_call([sys.executable,'-m','pip','install','-q','ultralytics==8.4.218'])
 drive.mount('/content/drive')
-root = Path('/content/drive/MyDrive/ETS/SYS819')
-if not (root/'DATASETS/TORSO_21/data').is_dir():
-    raise FileNotFoundError(root)
+root = Path('/content/drive/MyDrive/TORSO_21_dataset')
+if not (root/'data/reality/train/images').is_dir():
+    root = Path('/content/drive/MyDrive/ETS/SYS819')
+    if not (root/'DATASETS/TORSO_21/data').is_dir():
+        raise FileNotFoundError('Expected MyDrive/TORSO_21_dataset/data/reality/train/images')
 work=Path(tempfile.mkdtemp(dir='/content',prefix='sys819_'))
 out=work/'results'
 out.mkdir()
@@ -56,10 +60,8 @@ lang="""
         + """
 target=root/'SYS819_exports'/datetime.now().strftime('%Y%m%d_%H%M%S_%f')
 target.mkdir(parents=True,exist_ok=False)
-if stage>=3:
-    required=sum(p.stat().st_size for folder in ('reality/train','reality/test','simulation/train') for p in (root/'DATASETS/TORSO_21/data'/folder/'images').iterdir() if p.is_file())
-    if shutil.disk_usage(work).free<required+4_000_000_000:
-        raise RuntimeError("Espace Colab insuffisant pour préparer le dataset")
+if stage>=3 and shutil.disk_usage(work).free<36_000_000_000:
+    raise RuntimeError("36 GB free space required on Colab")
 for step in steps[:stage]:
     print(step,flush=True)
     task=[sys.executable,'-u',str(work/step/'main.py'),'--full','--root',str(root),'--out',str(out),'--lang',lang]
@@ -81,7 +83,7 @@ if stage==4:
     cfg=training['validate'](dataset)
     run=target/'YOLO26s'
     run.mkdir(exist_ok=True)
-    training['train'](cfg,run,lang,torch,YOLO)
+    training['train'](cfg,run,lang,torch,YOLO,replay_m0=True)
     report=evaluation['evaluate'](run/'weights/best.pt',cfg,target/'test',lang)
     print('Test :',report)
 print('Rapports :',target)
@@ -116,7 +118,7 @@ display(HTML((out/'index.html').read_text(encoding='utf8')))
     if stage == 4:
         note["metadata"]["accelerator"] = "GPU"
         note["cells"][0]["source"] = [
-            "# TORSO-21 · GPU · 100 époques\nContrôle, nettoyage, répartition M0, entraînement et test. Le montage donne accès au Drive. Chaque exécution crée une nouvelle expérience dans SYS819_exports."
+            "# TORSO-21 · GPU · 36 époques sur 100 prévues\nContrôle, nettoyage, répartition M0, entraînement et test. Le montage donne accès au Drive. Chaque exécution crée une nouvelle expérience dans SYS819_exports."
         ]
     dest = ROOT / "results" / f"Colab_TORSO21_{stage}_{lang}.ipynb"
     dest.parent.mkdir(exist_ok=True)

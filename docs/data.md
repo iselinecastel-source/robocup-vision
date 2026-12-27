@@ -27,7 +27,22 @@ Select `TORSO_21_dataset/data/reality/test/images` in the app. For other subsets
 
 The official test set contains 1,570 real images. I regrouped video sequences before training M0, so my test set contains 1,539 real images. The original download alone cannot reproduce those scores.
 
-The full research modes expect project-specific files. Trained M0 weights, private links and club footage are not included.
+### Rebuild the M0 split and train on Colab
+
+The [split manifest](../src/m0_split.tsv) maps hashed relative paths to the original assignments. It selects the same 10,464 real frames and 5,000 simulated frames without another random draw.
+
+1. Place [reality.zip](https://data.bit-bots.de/TORSO-21/reality.zip) and [simulation.zip](https://data.bit-bots.de/TORSO-21/simulation.zip) together. Allow **241 GB** for the archives plus **31 GB** for extraction. If the official data is already extracted, skip to step 3.
+2. From this repository, replace the example paths below. The destination directory must be new. Only selected images and the three annotation files are extracted.
+
+```bash
+python src/torso.py "/path/to/archives" "/path/to/TORSO_21_dataset/data"
+```
+
+3. Put `TORSO_21_dataset` at the root of your own My Drive. Each of `data/reality/train`, `data/reality/test` and `data/simulation/train` must contain `images/` and `annotations.yaml`. The ZIPs can stay off Drive.
+4. Run `python main.py`, choose **TORSO-21 complet**, select the steps and click **Lancer**. Checking the fourth box includes training and testing. Open the notebook generated in `results/` on Colab.
+5. Review the code before mounting your own Drive. The runtime can access the entire mounted Drive. Allow at least 36 GB of free runtime storage for preparation. Select a GPU for training and run the cells. Results go to `TORSO_21_dataset/SYS819_exports/` on Drive.
+
+Before training, the pipeline checks the split sizes (12,382 / 1,543 / 1,539) and 115,043 objects. It keeps the original 100-epoch schedule and stops after 36 epochs. Evaluation uses the best checkpoint from the new run. Hardware, data ordering and numerical operations can affect scores. Epoch 26 was best in the original run.
 
 ## Local use
 
@@ -39,8 +54,6 @@ The full research modes expect project-specific files. Trained M0 weights, priva
 
 Open the generated notebook under `results/` with a Colab kernel and run the cells after reviewing them. Choose a GPU for full training and evaluation. Copy outputs out of the temporary runtime before disconnecting.
 
-The raw-data notebook mounts your own Google Drive, which gives the runtime access beyond the project folder. Use it only with trusted code. It expects `MyDrive/ETS/SYS819/DATASETS/TORSO_21/data`, the simulation selection and the original split CSV. See [data control](../src/data_control/main.py) and [split assignment](../src/data_preparation/main.py).
-
 Prepared training and evaluation notebooks read user-supplied files from `/content/vision_inputs/`. See [the input manifest](../src/inputs.py) for the exact archive names. Use only trusted weights and archives.
 
 | Mode | Required files |
@@ -50,4 +63,4 @@ Prepared training and evaluation notebooks read user-supplied files from `/conte
 | External comparison | best.pt, dataset_1015_annotees_YOLO.zip and predictions_yoeo.csv |
 | Regenerate YOEO predictions | Same external test archive and best.pt, with network access for the Bit-Bots code and weights |
 
-Only the synthetic demo and generic image audit are designed for immediate use without the original research inputs. Keep experimental data, generated notebooks and credentials outside version control.
+Keep experimental data, generated notebooks and credentials outside version control.

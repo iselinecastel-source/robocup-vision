@@ -224,7 +224,13 @@ def finish(run_dir):
     (run_dir / "ENTRAINEMENT_TERMINE.txt").write_text("OK")
 
 
-def train(local_yaml, run_dir, lang, torch, YOLO, mini=False):
+def stop_m0(trainer):
+    # Keep the 100-epoch learning-rate schedule used before the manual stop.
+    if trainer.epoch + 1 >= 36:
+        trainer.stop = True
+
+
+def train(local_yaml, run_dir, lang, torch, YOLO, mini=False, replay_m0=False):
     last_pt = run_dir / "weights" / "last.pt"
     finished_flag = run_dir / "ENTRAINEMENT_TERMINE.txt"
 
@@ -275,9 +281,14 @@ def train(local_yaml, run_dir, lang, torch, YOLO, mini=False):
             )
         print("NOUVEL ENTRAINEMENT : telechargement yolo26s.pt", flush=True)
         model = YOLO("yolo26s.pt")
+        if replay_m0:
+            model.add_callback("on_train_epoch_end", stop_m0)
         model.train(
             data=str(local_yaml),
             epochs=1 if mini else EPOCHS,
+            seed=0,
+            deterministic=True,
+            optimizer="auto",
             imgsz=320 if mini else IMGSZ,
             batch=2 if mini else BATCH,
             device="cpu" if mini else 0,

@@ -235,7 +235,7 @@ def window():
             )
             checks[3].pack(anchor="w", pady=2, after=checks[2])
             hint.set(
-                "Données brutes sur Drive. Le montage donne accès à tout le Drive. La dernière case lance 100 époques sur GPU dans une nouvelle expérience."
+                "Données brutes sur Drive. Le montage donne accès à tout le Drive. La dernière case lance 36 époques sur GPU dans une nouvelle expérience."
             )
         elif kind == 0:
             checks[3].pack(anchor="w", pady=2, after=checks[2])
