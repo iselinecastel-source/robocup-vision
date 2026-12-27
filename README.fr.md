@@ -20,8 +20,6 @@ Pour conserver les images, je les ai regroupées par séquence vidéo et par sim
 
 J’ai aussi automatisé le contrôle des annotations. Mon programme a recadré 3 834 boîtes qui dépassaient de l’image et écarté 10 annotations invalides.
 
-[Télécharger TORSO-21, préparer les données et entraîner sur Colab](docs/data.fr.md)
-
 ## Résultats sur TORSO-21
 
 | Test sur 1 539 images réelles | Précision | Rappel | mAP50 | mAP50–95 |
@@ -54,7 +52,13 @@ python main.py
 2. Cocher **Préparer le dataset YOLO**. Le contrôle et le nettoyage se cochent automatiquement.
 3. Cliquer sur **Lancer**. Les rapports sont enregistrés dans `results/demo/`.
 
-Pour entraîner et tester le mini-modèle sur CPU, installer `python -m pip install -r requirements-mini.txt`, puis relancer le programme et cocher la quatrième case. La démo utilise des images synthétiques. [Données nécessaires aux expériences complètes](docs/data.fr.md#expériences-complètes).
+Pour entraîner et tester le mini-modèle sur CPU, installer `python -m pip install -r requirements-mini.txt`, puis relancer le programme et cocher la quatrième case. La démo utilise des images synthétiques.
+
+## Accès aux données et aux poids
+
+La démo fonctionne sans demander d’accès. Pour reproduire les expériences, vous pouvez télécharger [TORSO-21 auprès des Hamburg Bit-Bots](https://github.com/bit-bots/TORSO_21_dataset) et suivre le [guide de préparation](docs/data.fr.md).
+
+Pour obtenir les données préparées ou les poids de M0, vous pouvez me contacter via [mon profil GitHub](https://github.com/iselinecastel-source). J’étudie chaque demande selon les autorisations de partage des fichiers concernés.
 
 ## Explorer le code
 

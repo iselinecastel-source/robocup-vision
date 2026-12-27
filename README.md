@@ -20,8 +20,6 @@ To keep the footage, I grouped frames by video sequence and visual similarity us
 
 I also automated annotation checks. My program clipped 3,834 boxes to the image boundaries and discarded 10 invalid annotations.
 
-[Download TORSO-21, prepare the data and train on Colab](docs/data.md)
-
 ## TORSO-21 results
 
 | Test on 1,539 real images | Precision | Recall | mAP50 | mAP50–95 |
@@ -52,7 +50,13 @@ python main.py
 
 Choose **Démo synthétique**, check **Préparer le dataset YOLO** and click **Lancer**. The first three steps run locally without a GPU, an account or a dataset download. The interface is in French. Select English for the HTML reports.
 
-For CPU training and evaluation, install `python -m pip install -r requirements-mini.txt`, reopen the app and check the fourth box. The demo uses synthetic images. [Full experiments require separate research inputs](docs/data.md).
+For CPU training and evaluation, install `python -m pip install -r requirements-mini.txt`, reopen the app and check the fourth box. The demo uses synthetic images.
+
+## Data and model access
+
+The demo requires no access request. To reproduce the experiments, download [TORSO-21 from Hamburg Bit-Bots](https://github.com/bit-bots/TORSO_21_dataset) and follow the [setup guide](docs/data.md).
+
+To request the prepared datasets or M0 weights, contact me through [my GitHub profile](https://github.com/iselinecastel-source). I review each request based on the sharing permissions for the files involved.
 
 ## Explore the code
 
