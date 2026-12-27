@@ -8,19 +8,21 @@ I trained **M0**, a YOLO26s detector the club can adapt. This photo shows all si
 
 ![M0 detects three robots, the ball, two goalposts and L, T and X field intersections.](docs/figures/m0-robocup.jpg)
 
-*M0 predictions on a photo of B-Human vs. UT Austin at RoboCup 2016, outside the TORSO-21 evaluation. [Original photo by ubahnverleih](https://commons.wikimedia.org/wiki/File%3ARoboCup_2016_Leipzig_-_Standard_Platform_League_%2839%29.jpg) · [CC0](https://creativecommons.org/publicdomain/zero/1.0/).*
+*M0 predictions on a photo of B-Human vs. UT Austin at RoboCup 2016. [Original photo by ubahnverleih](https://commons.wikimedia.org/wiki/File%3ARoboCup_2016_Leipzig_-_Standard_Platform_League_%2839%29.jpg) · [CC0](https://creativecommons.org/publicdomain/zero/1.0/).*
 
 ## Cleaning and preparing the data
 
-Preparing the data took the most time. I found no exact duplicates among the 15,464 [TORSO-21](https://github.com/bit-bots/TORSO_21_dataset) images I used. Yet **316 pairs of visually similar frames** spanned training and test sets. Evaluating M0 on scenes it had nearly seen before could inflate its scores.
+I trained M0 on [TORSO-21](https://github.com/bit-bots/TORSO_21_dataset), a dataset published by Hamburg Bit-Bots. It combines annotated images captured by soccer robots on different fields with images generated in simulation.
+
+Preparing the data took the most time. I found no exact duplicates among the 15,464 images I selected. Yet **316 pairs of visually similar frames** spanned training and test sets. Evaluating M0 on scenes it had nearly seen before could inflate its scores.
 
 To keep the footage, I grouped frames by video sequence and visual similarity using dHash. I then used simulated annealing to balance image counts and class frequencies across splits. No flagged pair crossed the new split boundaries.
 
 I also automated annotation checks. My program clipped 3,834 boxes to the image boundaries and discarded 10 invalid annotations.
 
-## TORSO-21 results
+[Download TORSO-21 and try the audit on real images](docs/data.md)
 
-I kept all 5,000 simulated images in training and evaluated M0 on real footage.
+## TORSO-21 results
 
 | Test on 1,539 real images | Precision | Recall | mAP50 | mAP50–95 |
 | --- | ---: | ---: | ---: | ---: |

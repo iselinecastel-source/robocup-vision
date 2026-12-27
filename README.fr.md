@@ -8,19 +8,21 @@ J’ai entraîné **M0**, un modèle YOLO26s que le club pourra adapter à ses b
 
 ![M0 détecte trois robots, la balle, deux poteaux et des intersections en L, T et X.](docs/figures/m0-robocup.jpg)
 
-*Prédictions de M0 sur une photo du match B-Human contre UT Austin à la RoboCup 2016, hors du test TORSO-21. [Photo originale de ubahnverleih](https://commons.wikimedia.org/wiki/File%3ARoboCup_2016_Leipzig_-_Standard_Platform_League_%2839%29.jpg) · [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.fr).*
+*Prédictions de M0 sur une photo du match B-Human contre UT Austin à la RoboCup 2016. [Photo originale de ubahnverleih](https://commons.wikimedia.org/wiki/File%3ARoboCup_2016_Leipzig_-_Standard_Platform_League_%2839%29.jpg) · [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.fr).*
 
 ## Nettoyage et préparation des données
 
-C’est la partie qui m’a demandé le plus de travail. Parmi les 15 464 images de [TORSO-21](https://github.com/bit-bots/TORSO_21_dataset) que j’ai utilisées, je n’ai trouvé aucun doublon exact. Pourtant, dans **316 paires d’images très similaires**, une image servait à l’entraînement et l’autre au test. Je risquais de surestimer les performances de mon modèle.
+Pour entraîner M0, j’ai choisi [TORSO-21](https://github.com/bit-bots/TORSO_21_dataset), une base de données publiée par les Hamburg Bit-Bots. Elle regroupe des images annotées prises par des robots de soccer sur différents terrains et des images générées en simulation.
+
+Le nettoyage m’a demandé le plus de travail. Parmi les 15 464 images que j’ai retenues, je n’ai trouvé aucun doublon exact. Pourtant, dans **316 paires d’images très similaires**, une image servait à l’entraînement et l’autre au test. Je risquais de surestimer les performances de mon modèle.
 
 Pour conserver les images, je les ai regroupées par séquence vidéo et par similarité visuelle avec dHash. J’ai ensuite utilisé le recuit simulé pour répartir les groupes en tenant compte du nombre d’images et des classes présentes. Après ce tri, aucune des paires repérées ne se retrouvait dans deux ensembles différents.
 
 J’ai aussi automatisé le contrôle des annotations. Mon programme a recadré 3 834 boîtes qui dépassaient de l’image et écarté 10 annotations invalides.
 
-## Résultats sur TORSO-21
+[Télécharger TORSO-21 et tester le contrôle sur des images réelles](docs/data.fr.md)
 
-Les 5 000 images simulées ont servi uniquement à l’entraînement. J’ai évalué M0 sur des images réelles.
+## Résultats sur TORSO-21
 
 | Test sur 1 539 images réelles | Précision | Rappel | mAP50 | mAP50–95 |
 | --- | ---: | ---: | ---: | ---: |
@@ -52,7 +54,7 @@ python main.py
 2. Cocher **Préparer le dataset YOLO**. Le contrôle et le nettoyage se cochent automatiquement.
 3. Cliquer sur **Lancer**. Les rapports sont enregistrés dans `results/demo/`.
 
-Pour entraîner et tester le mini-modèle sur CPU, installer `python -m pip install -r requirements-mini.txt`, puis relancer le programme et cocher la quatrième case. La démo utilise des images synthétiques. [Données nécessaires aux expériences complètes](docs/data.md).
+Pour entraîner et tester le mini-modèle sur CPU, installer `python -m pip install -r requirements-mini.txt`, puis relancer le programme et cocher la quatrième case. La démo utilise des images synthétiques. [Données nécessaires aux expériences complètes](docs/data.fr.md#expériences-complètes).
 
 ## Explorer le code
 

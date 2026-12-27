@@ -1,6 +1,33 @@
-# Research inputs and Colab
+# Getting TORSO-21
 
-The public demo generates its own images locally. No dataset, private share link, trained checkpoint or prediction file is included. The full research modes expect the original file layouts and counts. They cannot reproduce the published metrics from a fresh clone alone.
+[Français](data.fr.md) · [Back to the project](../README.md)
+
+The synthetic demo works offline without TORSO-21. To try the image audit on real robot footage, start with the original test subset. The [Hamburg Bit-Bots repository](https://github.com/bit-bots/TORSO_21_dataset#download-dataset-and-labels) contains the download script. The images and annotations are hosted on the [Bit-Bots data server](https://data.bit-bots.de/TORSO-21/).
+
+## Try real images
+
+1. Download [reality/test.zip](https://data.bit-bots.de/TORSO-21/reality/test.zip) and extract it outside this project. Allow space for both the ZIP and the extracted files.
+2. Follow the [setup instructions](../README.md#run-the-demo) and launch `python main.py` from the `robocup-vision` directory.
+3. Choose **Dossier d’images**, click **Parcourir…** and select the extracted `test/images` folder. This avoids including segmentation masks.
+4. Select **Contrôler les données** and click **Lancer**. To export a list of unique readable files, also check **Sélectionner les images uniques (CSV)**. Reports appear under `results/`. This mode checks images only and leaves the originals untouched.
+
+### Optional command-line download
+
+Instead of downloading the ZIP manually, run these commands from a directory outside this project with Git and Python installed.
+
+```bash
+git clone https://github.com/bit-bots/TORSO_21_dataset.git
+cd TORSO_21_dataset
+python scripts/download_dataset.py --real --test
+```
+
+Select `TORSO_21_dataset/data/reality/test/images` in the app. For other subsets, run `python scripts/download_dataset.py --help`.
+
+## Reproducing the research runs
+
+The official test set contains 1,570 real images. I regrouped video sequences before training M0, so my test set contains 1,539 real images. The original download alone cannot reproduce those scores.
+
+The full research modes expect project-specific files. Trained M0 weights, private links and club footage are not included.
 
 ## Local use
 
