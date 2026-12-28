@@ -17,7 +17,7 @@ CLASSES = [
 SPLITS = ["train", "val", "test"]
 
 
-def options(stage, argv=None):
+def options(stage, argv=None, image_folder=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("--full", action="store_true")
     parser.add_argument(
@@ -31,7 +31,7 @@ def options(stage, argv=None):
     parser.add_argument("--optimize", action="store_true")
     args = parser.parse_args(argv)
     args.root = args.root.resolve() if args.full else ROOT / "sample_data"
-    args.data = args.root / "DATASETS/TORSO_21/data" if args.full else args.root
+    args.data = args.root / "DATASETS/TORSO_21/data" if args.full else (image_folder or args.root)
     if args.full and not args.data.is_dir():
         args.data = args.root / "data" if (args.root / "data").is_dir() else args.root
         if not (args.data / "reality/train/images").is_dir():

@@ -59,10 +59,8 @@ def run(source, folder, stage, lang="fr", output=None, weights=None):
             )
     if output:
         args += ["--out", str(output)]
-    a = options(1, args)
+    a = options(1, args, image_folder=root if source == 1 else None)
     a.generic = source == 1
-    if a.generic:
-        a.data = root
     control(a)
     if stage > 1:
         a.stage = 2
