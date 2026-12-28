@@ -55,21 +55,11 @@ Dans la fenêtre, choisir **Démo TORSO-21** et cliquer sur **Lancer**. Les quat
 
 Images et annotations de Hamburg Bit-Bots, sous licence MIT. [Projet source](https://github.com/bit-bots/TORSO_21_dataset) · [Licence](demo_images/torso21/LICENSE) · [Citation](demo_images/torso21/CITATION.cff)
 
-## Visualiser les détections de M0
-
-Avec le fichier local des poids de M0, appliquer le modèle à une photo sur CPU. Installer d’abord les dépendances de la démo ci-dessus.
-
-```bash
-python src/predict_m0.py "photo.jpg" --weights "/chemin/vers/best.pt"
-```
-
-Le dossier `results/m0_inference/` contient la photo annotée et un CSV avec les classes, les scores de confiance et les coordonnées des boîtes. Les [rapports HTML](#lancer-la-démo) de la démo couvrent le contrôle, le nettoyage, la préparation, l’entraînement et le test.
-
-## Accès aux données et aux poids
+## Accès aux données
 
 La démo fonctionne sans demander d’accès à mes fichiers. Pour reproduire les expériences, vous pouvez télécharger [TORSO-21 auprès des Hamburg Bit-Bots](https://github.com/bit-bots/TORSO_21_dataset) et suivre le [guide de préparation](docs/data.fr.md).
 
-Pour demander l’accès à l’intégralité du jeu de données préparé pour le projet ou aux poids de M0, vous pouvez me contacter via [mon profil GitHub](https://github.com/iselinecastel-source).
+Pour demander l’accès à l’intégralité du jeu de données préparé pour le projet, vous pouvez me contacter via [mon profil GitHub](https://github.com/iselinecastel-source).
 
 ## Explorer le code
 
