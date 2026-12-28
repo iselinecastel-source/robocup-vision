@@ -30,7 +30,7 @@ ACTIONS = [
 ]
 
 
-def run(source, folder, stage, lang="fr", output=None):
+def run(source, folder, stage, lang="fr", output=None, weights=None):
     if source == 0:
         from torso_demo import run as run_torso_demo
 
@@ -42,6 +42,10 @@ def run(source, folder, stage, lang="fr", output=None):
         if not folder or not Path(folder).is_dir():
             raise ValueError("Choisis un dossier accessible.")
         root = Path(folder).resolve()
+        if source == 1 and stage == 0 and weights is not None:
+            from predict_m0 import predict_folder
+
+            return predict_folder(root, weights, lang)
         tag = hashlib.sha256(str(root).encode()).hexdigest()[:12]
         if source == 2:
             args += ["--full", "--root", str(root)]
@@ -87,6 +91,10 @@ def run(source, folder, stage, lang="fr", output=None):
     if stage >= 3:
         a.stage = 3
         prepare(a)
+    if source == 1 and weights is not None:
+        from predict_m0 import predict_folder
+
+        return predict_folder(root, weights, lang, audit_report=a.out / "index.html")
     return a.out / f"{stage}.html"
 
 
@@ -155,6 +163,32 @@ def window():
         check.pack(anchor="w", pady=2)
         checks.append(check)
 
+    from predict_m0 import DEFAULT_WEIGHTS, MODEL_RELEASE
+
+    detect = tk.BooleanVar()
+    detect_check = ttk.Checkbutton(panel, text="Détecter avec M0", variable=detect)
+    model_line = ttk.Frame(panel)
+    weights_path = tk.StringVar(value=str(DEFAULT_WEIGHTS) if DEFAULT_WEIGHTS.is_file() else "")
+
+    def choose_weights():
+        path = filedialog.askopenfilename(
+            parent=app, title="Sélectionner les poids M0",
+            filetypes=[("Poids YOLO", "*.pt")],
+        )
+        if path:
+            weights_path.set(path)
+
+    ttk.Entry(model_line, textvariable=weights_path, width=28).pack(side="left", fill="x", expand=True)
+    ttk.Button(model_line, text="Poids M0…", command=choose_weights).pack(side="left", padx=4)
+    ttk.Button(model_line, text="Télécharger M0", command=lambda: webbrowser.open(MODEL_RELEASE)).pack(side="right")
+
+    def show_model_options():
+        if detect.get():
+            model_line.pack(fill="x", after=detect_check, pady=(4, 0))
+        else:
+            model_line.pack_forget()
+
+    detect_check.configure(command=show_model_options)
     hint = tk.StringVar()
     ttk.Label(panel, textvariable=hint, wraplength=440).pack(anchor="w", pady=8)
     label("Langue du rapport")
@@ -200,6 +234,11 @@ def window():
                 check.configure(text=action_sets[kind][i])
                 check.pack(anchor="w", pady=2, after=previous)
                 previous = check
+        detect.set(False)
+        detect_check.pack_forget()
+        model_line.pack_forget()
+        if kind == 1:
+            detect_check.pack(anchor="w", pady=2, after=previous)
         hint.set(hints[kind])
 
     source.bind("<<ComboboxSelected>>", refresh)
@@ -209,7 +248,8 @@ def window():
     def start():
         kind = source_kind()
         stage = sum(flag.get() for flag in selected)
-        if not stage:
+        use_m0 = kind == 1 and detect.get()
+        if not stage and not use_m0:
             messagebox.showinfo("Actions", "Coche au moins une action.")
             return
         out = None
@@ -217,6 +257,13 @@ def window():
             browse()
             if not folder.get().strip():
                 return
+        weights = None
+        if use_m0:
+            if not Path(weights_path.get()).is_file():
+                choose_weights()
+            if not Path(weights_path.get()).is_file():
+                return
+            weights = Path(weights_path.get()).resolve()
         lang = ["fr", "en"][language.current()]
         if kind in (5, 6) and stage >= 2:
             from remote import open_notebook
@@ -260,7 +307,7 @@ def window():
                 analyze, folder.get().strip(), ROOT / "results/torso_analysis", lang
             )
         else:
-            job = pool.submit(run, kind, folder.get().strip(), stage, lang, out)
+            job = pool.submit(run, kind, folder.get().strip(), stage, lang, out, weights)
 
         def check():
             if not job.done():

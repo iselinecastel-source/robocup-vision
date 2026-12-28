@@ -57,6 +57,14 @@ Images and annotations by Hamburg Bit-Bots, under the MIT license. [Source proje
 
 **Audit your own images.** Choose **Dossier d’images local** (local image folder), then **Parcourir…** (Browse). The audit accepts unannotated images and can export a CSV excluding exact duplicates. The Colab workflows are under **Options avancées**.
 
+## Run M0 on your own images
+
+Install the demo dependencies and open the app. Choose **Dossier d’images local → Parcourir…** (local image folder → Browse), select a folder and check **Détecter avec M0**. Download `M0.pt` from the release, select it using **Poids M0…**, then click **Lancer**. Placing the file in `models/M0.pt` selects it automatically when the app opens.
+
+M0 is already trained and runs inference on CPU. The browser displays a gallery with bounding boxes and confidence scores. The TORSO-21 demo remains available for trying the mini-training workflow.
+
+[Download M0.pt](https://github.com/iselinecastel-source/robocup-vision/releases/download/m0-v1/M0.pt) · [Model card](docs/model.md)
+
 ## Data access
 
 The demo requires no access to my files. To reproduce the experiments, download [TORSO-21 from Hamburg Bit-Bots](https://github.com/bit-bots/TORSO_21_dataset) and follow the [setup guide](docs/data.md).
@@ -87,3 +95,7 @@ python tests/check_notebooks.py
 ## Credits
 
 Independent student project by [Iseline Castel](https://github.com/iselinecastel-source). Research data sources include TORSO-21, SPL, HULKs and the Open Research Challenge. Built with [Ultralytics](https://github.com/ultralytics/ultralytics), [Bit-Bots YOEO](https://github.com/bit-bots/YOEO) and [CVAT](https://github.com/cvat-ai/cvat). Third-party software, datasets and weights remain subject to their own terms.
+
+## License
+
+The code and M0 weights are released under the [AGPL-3.0](LICENSE). The bundled TORSO-21 images and annotations retain their [MIT license](demo_images/torso21/LICENSE).

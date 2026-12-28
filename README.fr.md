@@ -57,6 +57,14 @@ Images et annotations de Hamburg Bit-Bots, sous licence MIT. [Projet source](htt
 
 **Analyser ses propres images.** Dans l’application, choisir **Dossier d’images local**, puis **Parcourir…**. Le contrôle fonctionne avec des images sans annotations et peut produire un CSV des fichiers sans doublons exacts. Les modes Colab se trouvent dans **Options avancées**.
 
+## Tester M0 sur un dossier d’images
+
+Installer les dépendances de la démo, puis ouvrir l’application. Choisir **Dossier d’images local → Parcourir…**, sélectionner le dossier et cocher **Détecter avec M0**. Télécharger `M0.pt` depuis la release, le sélectionner avec **Poids M0…**, puis cliquer sur **Lancer**. Tu peux aussi placer le fichier dans `models/M0.pt` pour qu’il soit sélectionné à l’ouverture.
+
+M0 est déjà entraîné et applique ses prédictions directement sur CPU. Le navigateur ouvre une galerie avec les boîtes et les scores. La démo TORSO-21 reste accessible pour essayer le mini-entraînement.
+
+[Télécharger M0.pt](https://github.com/iselinecastel-source/robocup-vision/releases/download/m0-v1/M0.pt) · [Fiche du modèle](docs/model.md)
+
 ## Accès aux données
 
 La démo fonctionne sans demander d’accès à mes fichiers. Pour reproduire les expériences, vous pouvez télécharger [TORSO-21 auprès des Hamburg Bit-Bots](https://github.com/bit-bots/TORSO_21_dataset) et suivre le [guide de préparation](docs/data.fr.md).
@@ -70,3 +78,7 @@ Pour demander l’accès à l’intégralité du jeu de données préparé pour 
 - [Notebooks Colab](src/remote.py) et [tests du projet](README.md#checks)
 
 Projet réalisé par [Iseline Castel](https://github.com/iselinecastel-source) dans le cadre du cours SYS819 à l’ÉTS de Montréal. [Sources et outils](README.md#credits).
+
+## Licence
+
+Le code et les poids de M0 sont publiés sous [AGPL-3.0](LICENSE). Les images et annotations TORSO-21 incluses conservent leur [licence MIT](demo_images/torso21/LICENSE).
