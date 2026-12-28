@@ -92,7 +92,7 @@ def run(source, folder, stage, lang="fr", output=None):
 
 def window():
     app = tk.Tk()
-    app.title("SYS819 Vision · Naova")
+    app.title("RoboCup Vision · Naova")
     app.resizable(False, False)
     panel = ttk.Frame(app, padding=24)
     panel.pack()
@@ -106,25 +106,36 @@ def window():
         box.current(0)
         return box
 
-    ttk.Label(panel, text="SYS819 Vision", font=("Segoe UI", 18, "bold")).pack(
+    ttk.Label(panel, text="RoboCup Vision", font=("Segoe UI", 18, "bold")).pack(
         anchor="w"
     )
-    label("Données")
-    source = choice(SOURCES)
+    label("Source des images")
+    mode = tk.IntVar(value=0)
+    for value, name in enumerate(("Démo TORSO-21", "Dossier d’images local", "Options avancées")):
+        ttk.Radiobutton(
+            panel, text=name, variable=mode, value=value,
+            command=lambda: refresh(),
+        ).pack(anchor="w", pady=2)
+
+    source = choice(SOURCES[2:])
     line = ttk.Frame(panel)
-    line.pack(fill="x", pady=6)
+
+    def source_kind():
+        return source.current() + 2 if mode.get() == 2 else mode.get()
+
     folder = tk.StringVar()
     entry = ttk.Entry(line, textvariable=folder, width=46)
     entry.pack(side="left", fill="x", expand=True)
 
     def browse():
-        path = filedialog.askdirectory(title="Choisir le dossier source")
+        path = filedialog.askdirectory(parent=app, title="Choisir un dossier")
         if path:
             folder.set(path)
 
     button = ttk.Button(line, text="Parcourir…", command=browse)
     button.pack(side="right")
-    label("Actions à enchaîner")
+    actions_heading = ttk.Label(panel, text="Actions", padding=(0, 12, 0, 4))
+    actions_heading.pack(anchor="w")
     selected = [tk.BooleanVar(value=i == 0) for i in range(4)]
 
     def sync(i):
@@ -150,91 +161,53 @@ def window():
     language = choice(["Français", "English"])
 
     def refresh(event=None):
-        kind = source.current()
+        kind = source_kind()
         folder.set("")
-        if kind == 0:
-            for widget in (entry, button):
-                widget.configure(state="disabled")
-            for i, check in enumerate(checks):
-                check.configure(text=ACTIONS[i], state="normal")
-                check.pack(anchor="w", pady=2, **({"after": checks[i - 1]} if i else {}))
-                selected[i].set(True)
-            hint.set("Nouveau tirage de 30 images à chaque lancement. Rapports dans results/demo_torso21.")
-            return
-        for widget in (entry, button):
-            widget.configure(state="normal" if kind in (1, 3) else "disabled")
-        for i, flag in enumerate(selected):
-            flag.set(i == 0)
-        checks[0].configure(
-            text=(
-                "Analyser les annotations, dHash et répartitions"
-                if kind == 3
-                else ACTIONS[0]
-            )
-        )
-        checks[1].configure(state="disabled" if kind in (3, 4) else "normal")
-        checks[1].configure(
-            text="Sélectionner les images uniques (CSV)" if kind == 1 else ACTIONS[1]
-        )
-        checks[2].configure(state="disabled" if kind in (1, 3, 4) else "normal")
-        hint.set(
-            "Les étapes nécessaires se cochent automatiquement. Chaque étape est exécutée une fois."
-            if kind != 1
-            else "Sous-dossiers inclus. Les images proches sont conservées. Les annotations ne sont pas lues."
-        )
-
-        if kind == 2:
-            hint.set(
-                "Le notebook s’ouvre dans VS Code. Sélectionne Colab puis Auto Connect et Exécuter tout. Le montage donne accès à tout le Drive."
-            )
-        if kind == 3:
-            hint.set(
-                "Utilise les empreintes enregistrées. Aucune lecture des pixels. Le rapport reste sur le PC."
-            )
-
-        checks[0].configure(state="normal")
-        if kind >= 5:
-            checks[0].configure(text="Lire les CSV locaux (si disponibles)")
-            checks[1].configure(text="Relancer sur Colab GPU", state="normal")
-            checks[2].pack_forget()
-            checks[1].pack(anchor="w", pady=2, after=checks[0])
-            hint.set("Les expériences complètes utilisent les archives sur Colab.")
-        elif kind == 4:
-            checks[0].configure(text="Entraîner YOLO26s ou reprendre M0")
-            checks[1].pack_forget()
-            checks[2].pack_forget()
-            hint.set(
-                "GPU Colab requis. Attends la fin du contrôle CPU avant de changer de session. Les poids dans Colab sont temporaires."
-            )
+        if mode.get() == 2:
+            source.pack(fill="x", before=actions_heading, pady=(4, 0))
         else:
-            for i in [1, 2]:
-                checks[i].pack(anchor="w", pady=2, after=checks[i - 1])
-
-        checks[2].configure(text=ACTIONS[2])
-        checks[3].configure(text=ACTIONS[3])
-        if kind == 6:
-            checks[2].configure(text="Recalculer aussi YOEO Bit-Bots", state="normal")
-            checks[2].pack(anchor="w", pady=2, after=checks[1])
-            hint.set(
-                "GPU : M0 avec les détections YOEO sauvegardées, ou nouvelle inférence des deux modèles."
-            )
-        if kind == 2:
-            checks[3].configure(
-                text="Entraîner et tester sur les données préparées · GPU"
-            )
-            checks[3].pack(anchor="w", pady=2, after=checks[2])
-            hint.set(
-                "Données brutes sur Drive. Le montage donne accès à tout le Drive. La dernière case lance 36 époques sur GPU dans une nouvelle expérience."
-            )
+            source.pack_forget()
+        if kind in (1, 3):
+            line.pack(fill="x", before=actions_heading, pady=(6, 0))
         else:
-            checks[3].pack_forget()
+            line.pack_forget()
+
+        action_sets = {
+            0: ACTIONS,
+            1: [ACTIONS[0], "Sélectionner les images uniques (CSV)"],
+            2: ACTIONS[:3] + ["Entraîner et tester sur Colab GPU"],
+            3: ["Analyser les annotations, dHash et répartitions"],
+            4: ["Entraîner YOLO26s ou reprendre M0"],
+            5: ["Lire les CSV locaux (si disponibles)", "Relancer sur Colab GPU"],
+            6: ["Lire les CSV locaux (si disponibles)", "Relancer sur Colab GPU",
+                "Recalculer aussi YOEO Bit-Bots"],
+        }
+        hints = {
+            0: "Chaque lancement tire 30 images et génère les rapports des étapes cochées.",
+            1: "Le contrôle parcourt aussi les sous-dossiers. La sélection CSV écarte les doublons exacts sans déplacer les images.",
+            2: "Le notebook utilise ton Drive sur Colab. La dernière étape lance l’entraînement sur GPU.",
+            3: "L’analyse réutilise les empreintes déjà calculées et génère un rapport local.",
+            4: "Sélectionne un GPU sur Colab et sauvegarde les poids avant de fermer la session.",
+            5: "Le test complet utilise les archives sur Colab.",
+            6: "Sur Colab, tu peux réutiliser les détections YOEO enregistrées ou les recalculer.",
+        }
+        for check in checks:
+            check.pack_forget()
+        previous = actions_heading
+        for i, check in enumerate(checks):
+            selected[i].set(i < len(action_sets[kind]) if kind == 0 else i == 0)
+            if i < len(action_sets[kind]):
+                check.configure(text=action_sets[kind][i])
+                check.pack(anchor="w", pady=2, after=previous)
+                previous = check
+        hint.set(hints[kind])
 
     source.bind("<<ComboboxSelected>>", refresh)
     refresh()
     pool = ThreadPoolExecutor(max_workers=1)
 
     def start():
-        kind = source.current()
+        kind = source_kind()
         stage = sum(flag.get() for flag in selected)
         if not stage:
             messagebox.showinfo("Actions", "Coche au moins une action.")
@@ -270,7 +243,7 @@ def window():
                 messagebox.showerror("Colab", str(exc))
             return
         launch.configure(state="disabled")
-        status.set("En cours · " + " → ".join(c.cget("text") for c in checks[:stage]))
+        status.set("Traitement en cours…")
         if kind in (5, 6):
             from evaluation.main import report
 
@@ -296,11 +269,11 @@ def window():
             launch.configure(state="normal")
             try:
                 path = job.result()
-                status.set(f"Terminé · {path}")
+                status.set("Terminé. Le rapport s’ouvre dans le navigateur.")
                 webbrowser.open(path.as_uri())
             except Exception as exc:
                 status.set("Traitement interrompu")
-                messagebox.showerror("SYS819 Vision", str(exc))
+                messagebox.showerror("RoboCup Vision", str(exc))
 
         check()
 

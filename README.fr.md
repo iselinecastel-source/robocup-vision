@@ -55,6 +55,8 @@ Dans la fenêtre, choisir **Démo TORSO-21** et cliquer sur **Lancer**. Les quat
 
 Images et annotations de Hamburg Bit-Bots, sous licence MIT. [Projet source](https://github.com/bit-bots/TORSO_21_dataset) · [Licence](demo_images/torso21/LICENSE) · [Citation](demo_images/torso21/CITATION.cff)
 
+**Analyser ses propres images.** Dans l’application, choisir **Dossier d’images local**, puis **Parcourir…**. Le contrôle fonctionne avec des images sans annotations et peut produire un CSV des fichiers sans doublons exacts. Les modes Colab se trouvent dans **Options avancées**.
+
 ## Accès aux données
 
 La démo fonctionne sans demander d’accès à mes fichiers. Pour reproduire les expériences, vous pouvez télécharger [TORSO-21 auprès des Hamburg Bit-Bots](https://github.com/bit-bots/TORSO_21_dataset) et suivre le [guide de préparation](docs/data.fr.md).

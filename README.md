@@ -55,6 +55,8 @@ Choose **Démo TORSO-21** and click **Lancer**. All four steps are selected by d
 
 Images and annotations by Hamburg Bit-Bots, under the MIT license. [Source project](https://github.com/bit-bots/TORSO_21_dataset) · [License](demo_images/torso21/LICENSE) · [Citation](demo_images/torso21/CITATION.cff)
 
+**Audit your own images.** Choose **Dossier d’images local** (local image folder), then **Parcourir…** (Browse). The audit accepts unannotated images and can export a CSV excluding exact duplicates. The Colab workflows are under **Options avancées**.
+
 ## Data access
 
 The demo requires no access to my files. To reproduce the experiments, download [TORSO-21 from Hamburg Bit-Bots](https://github.com/bit-bots/TORSO_21_dataset) and follow the [setup guide](docs/data.md).

@@ -8,7 +8,7 @@ The demo uses the 120 TORSO-21 images included in this repository. To try the im
 
 1. Download [reality/test.zip](https://data.bit-bots.de/TORSO-21/reality/test.zip) and extract it outside this project. Allow space for both the ZIP and the extracted files.
 2. Follow the [setup instructions](../README.md#run-the-demo) and launch `python main.py` from the `robocup-vision` directory.
-3. Choose **Dossier d’images**, click **Parcourir…** and select the extracted `test/images` folder. This avoids including segmentation masks.
+3. Choose **Dossier d’images local**, click **Parcourir…** and select the extracted `test/images` folder. This avoids including segmentation masks.
 4. Select **Contrôler les données** and click **Lancer**. To export a list of unique readable files, also check **Sélectionner les images uniques (CSV)**. Reports appear under `results/`. This mode checks images only and leaves the originals untouched.
 
 ### Optional command-line download
@@ -39,14 +39,14 @@ python src/torso.py "/path/to/archives" "/path/to/TORSO_21_dataset/data"
 ```
 
 3. Put `TORSO_21_dataset` at the root of your own My Drive. Each of `data/reality/train`, `data/reality/test` and `data/simulation/train` must contain `images/` and `annotations.yaml`. The ZIPs can stay off Drive.
-4. Run `python main.py`, choose **TORSO-21 complet**, select the steps and click **Lancer**. Checking the fourth box includes training and testing. Open the notebook generated in `results/` on Colab.
+4. Run `python main.py`, choose **Options avancées → TORSO-21 complet**, select the steps and click **Lancer**. Checking the fourth box includes training and testing. Open the notebook generated in `results/` on Colab.
 5. Review the code before mounting your own Drive. The runtime can access the entire mounted Drive. Allow at least 36 GB of free runtime storage for preparation. Select a GPU for training and run the cells. Results go to `TORSO_21_dataset/SYS819_exports/` on Drive.
 
 Before training, the pipeline checks the split sizes (12,382 / 1,543 / 1,539) and 115,043 objects. It keeps the original 100-epoch schedule and stops after 36 epochs. Evaluation uses the best checkpoint from the new run. Hardware, data ordering and numerical operations can affect scores. Epoch 26 was best in the original run.
 
 ## Local use
 
-- **Dossier d’images** scans a directory recursively and writes the list of unique readable files under `results/`. Keep the output directory outside the input directory.
+- **Dossier d’images local** scans a directory recursively and writes the list of unique readable files under `results/`. Keep the output directory outside the input directory.
 - Cached analysis expects precomputed audit files. See [the reader](../src/cached_analysis.py) for the schema.
 - The offline evaluation views require the original summary and per-class CSVs under `results/M0_test/` or `results/M0_YOEO/`. Select the Colab option to generate a notebook instead.
 

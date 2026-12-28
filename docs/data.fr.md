@@ -8,7 +8,7 @@ La démo utilise les 120 images TORSO-21 incluses dans le dépôt. Pour essayer 
 
 1. Télécharger [reality/test.zip](https://data.bit-bots.de/TORSO-21/reality/test.zip) et extraire l’archive en dehors du projet. Prévoir de la place pour le ZIP et les fichiers extraits.
 2. Suivre les [instructions d’installation](../README.fr.md#lancer-la-démo), puis lancer `python main.py` depuis le dossier `robocup-vision`.
-3. Choisir **Dossier d’images**, cliquer sur **Parcourir…** et sélectionner le dossier extrait `test/images`. Cela évite d’inclure les masques de segmentation.
+3. Choisir **Dossier d’images local**, cliquer sur **Parcourir…** et sélectionner le dossier extrait `test/images`. Cela évite d’inclure les masques de segmentation.
 4. Cocher **Contrôler les données** et cliquer sur **Lancer**. Pour obtenir la liste des fichiers lisibles sans doublons exacts, cocher aussi **Sélectionner les images uniques (CSV)**. Le programme conserve les originaux et enregistre les rapports dans `results/`. Ce mode ne lit pas les annotations.
 
 ### Télécharger avec le terminal
@@ -37,7 +37,7 @@ python src/torso.py "/chemin/archives" "/chemin/TORSO_21_dataset/data"
 ```
 
 3. Sur son propre Drive, placer le dossier `TORSO_21_dataset` à la racine de Mon Drive. Vérifier la présence de `data/reality/train`, `data/reality/test` et `data/simulation/train`, chacun avec `images/` et `annotations.yaml`. Les ZIP peuvent rester hors du Drive.
-4. Lancer `python main.py`, choisir **TORSO-21 complet**, cocher les étapes voulues puis **Lancer**. La quatrième case inclut l’entraînement et le test. Le programme génère un notebook dans `results/`.
+4. Lancer `python main.py`, choisir **Options avancées → TORSO-21 complet**, cocher les étapes voulues puis **Lancer**. La quatrième case inclut l’entraînement et le test. Le programme génère un notebook dans `results/`.
 5. Ouvrir le notebook sur Colab et vérifier le code avant d’autoriser le montage, qui donne accès à l’ensemble du Drive du compte connecté. Pour entraîner, sélectionner un GPU. Prévoir au moins 36 Go libres sur la machine virtuelle pour la préparation. Exécuter les cellules. Les résultats sont enregistrés dans `TORSO_21_dataset/SYS819_exports/` sur le Drive.
 
 Le programme vérifie la répartition (12 382 / 1 543 / 1 539) et les 115 043 objets avant l’entraînement. Il reprend le calendrier de 100 époques et s’arrête après 36. Il évalue les meilleurs poids de cette nouvelle exécution. Le matériel, l’ordre des données et les opérations numériques peuvent faire varier les scores. La 26ᵉ époque était la meilleure de mon essai d’origine.
