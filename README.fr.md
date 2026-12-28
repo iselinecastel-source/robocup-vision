@@ -1,6 +1,6 @@
 # RoboCup Vision
 
-**Détection d’objets pour les robots de soccer de Naova** · [English](README.md) · [Expériences](docs/experiments/README.fr.md)
+**Détection d’objets pour les robots de soccer de Naova** · [English](README.md) · [Expériences](docs/experiments/README.fr.md) · [Rapport final (PDF)](docs/paper/rapport-final-fr.pdf) · [Version anglaise](docs/paper/report-en.md)
 
 > **[Lancer la démo locale](#lancer-la-démo)**
 > Testez le nettoyage et la préparation YOLO sur **30 vraies images de TORSO-21**. Le contrôle et l’export fonctionnent sur CPU et produisent des rapports HTML.
@@ -54,6 +54,16 @@ python main.py
 Dans la fenêtre, choisir **Démo TORSO-21** et cliquer sur **Lancer**. Les quatre étapes sont cochées au départ. Chaque lancement crée un dossier dans `results/demo_torso21/` avec la liste des images tirées et les rapports HTML. Le premier entraînement peut télécharger les poids de départ de YOLO26s. La démo fonctionne aussi avec `python src/torso_demo.py`.
 
 Images et annotations de Hamburg Bit-Bots, sous licence MIT. [Projet source](https://github.com/bit-bots/TORSO_21_dataset) · [Licence](demo_images/torso21/LICENSE) · [Citation](demo_images/torso21/CITATION.cff)
+
+## Visualiser les détections de M0
+
+Avec le fichier local des poids de M0, appliquer le modèle à une photo sur CPU. Installer d’abord les dépendances de la démo ci-dessus.
+
+```bash
+python src/predict_m0.py "photo.jpg" --weights "/chemin/vers/best.pt"
+```
+
+Le dossier `results/m0_inference/` contient la photo annotée et un CSV avec les classes, les scores de confiance et les coordonnées des boîtes. Les [rapports HTML](#lancer-la-démo) de la démo couvrent le contrôle, le nettoyage, la préparation, l’entraînement et le test.
 
 ## Accès aux données et aux poids
 

@@ -1,6 +1,6 @@
 # RoboCup Vision
 
-**Object detection for Naova’s humanoid soccer robots** · [Français](README.fr.md) · [Experiments](docs/experiments/README.md)
+**Object detection for Naova’s humanoid soccer robots** · [Français](README.fr.md) · [Experiments](docs/experiments/README.md) · [English paper](docs/paper/report-en.md) · [Original report in French (PDF)](docs/paper/rapport-final-fr.pdf)
 
 > **[Run the local demo](#run-the-demo)**
 > Run the cleaning and YOLO preparation pipeline on **30 real TORSO-21 images**. The audit and export run on CPU and produce HTML reports.
@@ -54,6 +54,16 @@ python main.py
 Choose **Démo TORSO-21** and click **Lancer**. All four steps are selected by default. Each run writes the sampled filenames and HTML reports to a new folder under `results/demo_torso21/`. The first training run may download the initial YOLO26s weights. You can also run `python src/torso_demo.py --lang en`.
 
 Images and annotations by Hamburg Bit-Bots, under the MIT license. [Source project](https://github.com/bit-bots/TORSO_21_dataset) · [License](demo_images/torso21/LICENSE) · [Citation](demo_images/torso21/CITATION.cff)
+
+## Visualize M0 detections
+
+With a local copy of the M0 weights, run the detector on an image using your CPU. Install the demo requirements above first.
+
+```bash
+python src/predict_m0.py "photo.jpg" --weights "/path/to/best.pt"
+```
+
+The `results/m0_inference/` folder contains the annotated image and a CSV of classes, confidence scores and box coordinates. The [demo HTML reports](#run-the-demo) cover data audits, cleaning, preparation, training and testing.
 
 ## Data and model access
 
