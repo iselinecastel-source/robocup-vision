@@ -44,14 +44,14 @@ Both models found nearly the same number of balls on the upper camera. On the lo
 
 ## Run the demo
 
-The repository includes **120 annotated images** from the real TORSO-21 test set. Each run draws 30 images uniformly without replacement. Different runs may share some images. The demo checks the labels, excludes exact duplicates, keeps related frames together when splitting the data and trains and tests a small YOLO26s model on CPU.
+The repository includes **120 annotated images** from the real TORSO-21 test set. Each run draws 30 images uniformly without replacement. Different runs may share some images. The demo checks the labels, excludes exact duplicates, keeps related frames together when splitting the data and trains and tests a small model on CPU. The demo starts from YOLO26s pretrained on COCO, fine-tunes it on the small TORSO-21 training split for one epoch and evaluates the resulting weights on the held-out test images.
 
 ```bash
 python -m pip install -r requirements-mini.txt
 python main.py
 ```
 
-Choose **Démo TORSO-21** and click **Lancer**. All four steps are selected by default. The overview opens at the end and links to the reports from the selected steps. Each run writes the sampled filenames and HTML reports to a new folder under `results/demo_torso21/`. The first training run may download the initial YOLO26s weights. You can also run `python src/torso_demo.py --lang en`.
+Choose **Démo TORSO-21** and click **Lancer**. All four steps are selected by default. The overview opens at the end and links to the reports from the selected steps. Each run writes the sampled filenames and HTML reports to a new folder under `results/demo_torso21/`. The first training run may download the public COCO-pretrained YOLO26s weights. You can also run `python src/torso_demo.py --lang en`.
 
 Images and annotations by Hamburg Bit-Bots, under the MIT license. [Source project](https://github.com/bit-bots/TORSO_21_dataset) · [License](demo_images/torso21/LICENSE) · [Citation](demo_images/torso21/CITATION.cff)
 

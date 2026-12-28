@@ -44,14 +44,14 @@ Sur la caméra haute, les deux modèles retrouvent presque autant de balles. Sur
 
 ## Lancer la démo
 
-Le dépôt inclut **120 images annotées** du jeu de test réel de TORSO-21. À chaque lancement, 30 images sont tirées au hasard sans remise. Deux tirages peuvent avoir des images en commun. Le programme contrôle les annotations, écarte les doublons exacts, répartit les images en gardant les groupes de scènes proches ensemble, puis entraîne et teste un mini-modèle YOLO26s sur CPU.
+Le dépôt inclut **120 images annotées** du jeu de test réel de TORSO-21. À chaque lancement, 30 images sont tirées au hasard sans remise. Deux tirages peuvent avoir des images en commun. Le programme contrôle les annotations, écarte les doublons exacts, répartit les images en gardant les groupes de scènes proches ensemble, puis entraîne et teste un mini-modèle sur CPU. Il part de YOLO26s préentraîné sur COCO, poursuit l’entraînement sur le petit lot TORSO-21 pendant une époque et évalue les poids obtenus sur les images réservées au test.
 
 ```bash
 python -m pip install -r requirements-mini.txt
 python main.py
 ```
 
-Dans la fenêtre, choisir **Démo TORSO-21** et cliquer sur **Lancer**. Les quatre étapes sont cochées au départ. La page récapitulative s’ouvre à la fin et donne accès aux rapports des étapes cochées. Chaque lancement crée un dossier dans `results/demo_torso21/` avec la liste des images tirées et les rapports HTML. Le premier entraînement peut télécharger les poids de départ de YOLO26s. La démo fonctionne aussi avec `python src/torso_demo.py`.
+Dans la fenêtre, choisir **Démo TORSO-21** et cliquer sur **Lancer**. Les quatre étapes sont cochées au départ. La page récapitulative s’ouvre à la fin et donne accès aux rapports des étapes cochées. Chaque lancement crée un dossier dans `results/demo_torso21/` avec la liste des images tirées et les rapports HTML. Le premier entraînement peut télécharger les poids publics de YOLO26s préentraîné sur COCO. La démo fonctionne aussi avec `python src/torso_demo.py`.
 
 Images et annotations de Hamburg Bit-Bots, sous licence MIT. [Projet source](https://github.com/bit-bots/TORSO_21_dataset) · [Licence](demo_images/torso21/LICENSE) · [Citation](demo_images/torso21/CITATION.cff)
 

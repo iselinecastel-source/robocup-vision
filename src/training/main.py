@@ -207,7 +207,11 @@ def write_report(run_dir, lang, mini=False):
     if mini:
         page = page.replace(
             "Train 12 382 · Validation 1 543 · 640 px · Batch 8",
-            "320 px · Batch 2",
+            (
+                "Poids de départ YOLO26s préentraînés sur COCO · 1 époque sur TORSO-21 · 320 px · Lot de 2"
+                if lang == "fr"
+                else "COCO-pretrained YOLO26s weights · 1 epoch on TORSO-21 · 320 px · Batch 2"
+            ),
         ).replace(
             "04 — YOLO26s",
             "YOLO26s · Démo CPU" if lang == "fr" else "YOLO26s · CPU demo",
