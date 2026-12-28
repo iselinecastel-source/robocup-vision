@@ -2,12 +2,6 @@
 
 **Object detection for Naova’s humanoid soccer robots** · [Français](README.fr.md) · [Experiments](docs/experiments/README.md) · [English paper (PDF)](docs/paper/report-en.pdf) · [English summary](docs/paper/report-en.md) · [Original report in French (PDF)](docs/paper/rapport-final-fr.pdf)
 
-**[Explore M0 detections](https://iselinecastel-source.github.io/robocup-vision/demo/?lang=en)**
-
-<a href="https://iselinecastel-source.github.io/robocup-vision/demo/?lang=en"><img src="docs/demo/preview.webp" width="600" alt="Clickable preview of M0 detections on TORSO-21"></a>
-
-Click the preview to draw from 30 held-out test images and display M0 predictions or the reference labels.
-
 Naova is a student robotics club at ÉTS Montréal whose humanoid robots play soccer at RoboCup. When I joined the vision team, the club was moving from the NAO V6 to the Booster K1. Without access to the factory detector’s weights, we couldn’t fine-tune it on our own footage.
 
 I trained **M0**, a YOLO26s detector the club can adapt. This photo shows all six classes I selected for the project.
@@ -15,6 +9,8 @@ I trained **M0**, a YOLO26s detector the club can adapt. This photo shows all si
 ![M0 detects three robots, the ball, two goalposts and L, T and X field intersections.](docs/figures/m0-robocup.jpg)
 
 *M0 predictions on a photo of B-Human vs. UT Austin at RoboCup 2016. [Original photo by ubahnverleih](https://commons.wikimedia.org/wiki/File%3ARoboCup_2016_Leipzig_-_Standard_Platform_League_%2839%29.jpg) · [CC0](https://creativecommons.org/publicdomain/zero/1.0/).*
+
+**[Explore M0 detections](https://iselinecastel-source.github.io/robocup-vision/demo/?lang=en)**
 
 ## Cleaning and preparing the data
 
