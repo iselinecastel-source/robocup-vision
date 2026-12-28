@@ -2,6 +2,12 @@
 
 **Object detection for Naova’s humanoid soccer robots** · [Français](README.fr.md) · [Experiments](docs/experiments/README.md) · [English paper (PDF)](docs/paper/report-en.pdf) · [English summary](docs/paper/report-en.md) · [Original report in French (PDF)](docs/paper/rapport-final-fr.pdf)
 
+**[Explore M0 detections](https://iselinecastel-source.github.io/robocup-vision/demo/?lang=en)**
+
+<a href="https://iselinecastel-source.github.io/robocup-vision/demo/?lang=en"><img src="docs/demo/preview.webp" width="600" alt="Clickable preview of M0 detections on TORSO-21"></a>
+
+Click the preview to draw from 30 held-out test images and display M0 predictions or the reference labels.
+
 > **[Run the local demo](#run-the-demo)**
 > Run the cleaning and YOLO preparation pipeline on **30 real TORSO-21 images**. The audit and export run on CPU and produce HTML reports.
 

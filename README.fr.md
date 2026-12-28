@@ -2,6 +2,12 @@
 
 **Détection d’objets pour les robots de soccer de Naova** · [English](README.md) · [Expériences](docs/experiments/README.fr.md) · [Rapport final (PDF)](docs/paper/rapport-final-fr.pdf) · [Rapport anglais (PDF)](docs/paper/report-en.pdf) · [Résumé en anglais](docs/paper/report-en.md)
 
+**[Explorer les détections de M0](https://iselinecastel-source.github.io/robocup-vision/demo/?lang=fr)**
+
+<a href="https://iselinecastel-source.github.io/robocup-vision/demo/?lang=fr"><img src="docs/demo/preview.webp" width="600" alt="Aperçu cliquable des détections de M0 sur TORSO-21"></a>
+
+Clique sur l’aperçu pour tirer une image parmi les 30 du jeu de test et afficher les prédictions de M0 ou les annotations de référence.
+
 > **[Lancer la démo locale](#lancer-la-démo)**
 > Testez le nettoyage et la préparation YOLO sur **30 vraies images de TORSO-21**. Le contrôle et l’export fonctionnent sur CPU et produisent des rapports HTML.
 

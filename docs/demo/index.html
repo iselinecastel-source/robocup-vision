@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RoboCup Vision · M0</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #100e19; color: #f5f0ff; }
+    * { box-sizing: border-box; }
+    a { color: #dcc2ff; }
+    main { max-width: 1050px; margin: auto; padding: 1.4rem clamp(1rem, 3vw, 2rem) 2rem; }
+    header, .actions, .legend, figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+    header { justify-content: space-between; font-size: .88rem; }
+    h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); line-height: 1.06; letter-spacing: -.05em; margin: 1.4rem 0 .45rem; }
+    .intro, footer, figcaption { color: #cbc3d9; }
+    .intro { margin: 0 0 1.2rem; }
+    button { font: inherit; font-weight: 720; border: 0; border-radius: .65rem; background: #e5c4ff; color: #29143e; padding: .7rem 1rem; cursor: pointer; }
+    button:disabled { opacity: .6; cursor: wait; }
+    :focus-visible { outline: 2px solid #fbbf24; outline-offset: 4px; }
+    label { cursor: pointer; display: inline-flex; gap: .4rem; align-items: center; }
+    input { accent-color: #e5c4ff; width: 1rem; height: 1rem; }
+    .actions { margin: 1rem 0 .7rem; }
+    figure { margin: 0; background: #1b1729; overflow: hidden; border: 1px solid #3e3253; border-radius: .85rem; }
+    canvas { display: block; width: 100%; aspect-ratio: 16 / 9; background: #181421; }
+    figcaption { justify-content: space-between; padding: .65rem .9rem; font-size: .83rem; overflow-wrap: anywhere; }
+    .legend { padding: .7rem 0; font-size: .83rem; }
+    .legend span::before { content:""; display: inline-block; width: .62rem; height: .62rem; margin-right: .4rem; border-radius: .2rem; background: var(--swatch); }
+    footer { border-top: 1px solid #3e3253; padding-top: .9rem; font-size: .86rem; }
+  </style>
+  <script src="viewer.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <a id="back" href="https://github.com/iselinecastel-source/robocup-vision/blob/main/README.fr.md">← Projet RoboCup Vision</a>
+    <a id="language" href="?lang=en" lang="en">English</a>
+  </header>
+  <h1 id="title">Les détections de M0</h1>
+  <p id="intro" class="intro">Explore 30 images du jeu de test TORSO-21 et compare les prédictions de M0 aux annotations de référence.</p>
+  <div class="actions">
+    <button id="random" type="button" disabled>Image aléatoire</button>
+    <label><input id="predictions" type="checkbox" checked><span id="prediction-label">Prédictions de M0</span></label>
+    <label><input id="references" type="checkbox"><span id="reference-label">Annotations de référence</span></label>
+  </div>
+  <figure>
+    <canvas id="scene" width="1000" height="563" role="img"></canvas>
+    <figcaption><span id="image-name"></span><span id="status" role="status">Chargement…</span></figcaption>
+  </figure>
+  <div id="legend" class="legend"></div>
+  <footer>
+    <span id="provenance">Prédictions calculées avec les poids M0, au seuil de confiance de 0,25. Images et annotations fournies par Hamburg Bit-Bots.</span>
+    <a href="https://github.com/bit-bots/TORSO_21_dataset">TORSO-21</a> ·
+    <a href="https://github.com/bit-bots/TORSO_21_dataset/blob/master/LICENSE">MIT</a> ·
+    <a href="https://github.com/iselinecastel-source/robocup-vision/releases/tag/m0-v1">M0.pt</a>
+  </footer>
+</main>
+</body>
+</html>

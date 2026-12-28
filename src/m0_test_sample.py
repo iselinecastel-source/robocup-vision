@@ -17,11 +17,7 @@ SUPPLEMENT = ROOT / "demo_images/m0_test"
 M0_SHA256 = "888cf92b9bdfa9bd79a1c6191b3dafb80bf3687ad9cc35b9ab534c872830e271"
 
 
-def run(weights, lang="fr"):
-    if not weights.is_file():
-        raise FileNotFoundError(weights)
-    if hashlib.sha256(weights.read_bytes()).hexdigest() != M0_SHA256:
-        raise ValueError("Pour ce test, sélectionne les poids M0.pt de la release m0-v1.")
+def held_out_images():
     manifest = plan()
     selected = {}
     for folder in (DEMO_POOL, SUPPLEMENT):
@@ -37,6 +33,17 @@ def run(weights, lang="fr"):
     target_size = 30
     if len(selected) != target_size:
         raise ValueError(f"Expected {target_size} held-out images, got {len(selected)}")
+
+    return selected
+
+
+def run(weights, lang="fr"):
+    if not weights.is_file():
+        raise FileNotFoundError(weights)
+    if hashlib.sha256(weights.read_bytes()).hexdigest() != M0_SHA256:
+        raise ValueError("Pour ce test, sélectionne les poids M0.pt de la release m0-v1.")
+    selected = held_out_images()
+    target_size = len(selected)
 
     destination = ROOT / "results/m0_test_sample"
     destination.mkdir(parents=True, exist_ok=True)
