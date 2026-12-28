@@ -2,6 +2,8 @@
 
 **Détection d’objets pour les robots de soccer de Naova** · [English](README.md) · [Expériences](docs/experiments/README.fr.md) · [Rapport final (PDF)](docs/paper/rapport-final-fr.pdf) · [Rapport anglais (PDF)](docs/paper/report-en.pdf) · [Résumé en anglais](docs/paper/report-en.md)
 
+Projet réalisé dans le cadre du cours **SYS819 – Apprentissage profond** à l’ÉTS de Montréal, en lien avec l’équipe vision du club Naova.
+
 Naova est un club de robotique de l’ÉTS de Montréal qui développe des robots humanoïdes pour jouer au soccer. Quand j’ai rejoint l’équipe vision, le club commençait à passer du NAO V6 au Booster K1. Comme nous n’avions pas accès aux poids du modèle fourni par le fabricant, nous ne pouvions pas reprendre son entraînement avec nos propres images.
 
 J’ai entraîné **M0**, un modèle YOLO26s que le club pourra adapter à ses besoins. Sur cette photo, on retrouve les six classes que j’ai conservées pour le projet.
@@ -41,38 +43,22 @@ Sur la caméra haute, les deux modèles retrouvent presque autant de balles. Sur
 
 [Voir les trois expériences, les résultats par classe et les limites](docs/experiments/README.fr.md)
 
-## Lancer la démo
-
-Le dépôt inclut **120 images annotées** du jeu de test réel de TORSO-21. À chaque lancement, 30 images sont tirées au hasard sans remise. Deux tirages peuvent avoir des images en commun. Le programme contrôle les annotations, écarte les doublons exacts, répartit les images en gardant les groupes de scènes proches ensemble, puis entraîne et teste un mini-modèle sur CPU. Il part de YOLO26s préentraîné sur COCO, poursuit l’entraînement sur le petit lot TORSO-21 pendant une époque et évalue les poids obtenus sur les images réservées au test.
+## Utiliser l’application
 
 ```bash
-python -m pip install -r requirements-mini.txt
+python -m pip install -r requirements.txt
 python main.py
 ```
 
-Dans la fenêtre, choisir **Démo TORSO-21** et cliquer sur **Lancer**. Les quatre étapes sont cochées au départ. La page récapitulative s’ouvre à la fin et donne accès aux rapports des étapes cochées. Chaque lancement crée un dossier dans `results/demo_torso21/` avec la liste des images tirées et les rapports HTML. Le premier entraînement peut télécharger les poids publics de YOLO26s préentraîné sur COCO. La démo fonctionne aussi avec `python src/torso_demo.py`.
+Choisir **Dossier d’images local → Parcourir…** pour contrôler un dossier d’images et repérer les doublons exacts. L’application peut exporter une sélection au format CSV et conserve les fichiers d’origine. Les expériences complètes sur Colab se trouvent dans **Options avancées**.
 
-Images et annotations de Hamburg Bit-Bots, sous licence MIT. [Projet source](https://github.com/bit-bots/TORSO_21_dataset) · [Licence](demo_images/torso21/LICENSE) · [Citation](demo_images/torso21/CITATION.cff)
+Si tu as reçu les poids de M0, installe `requirements-mini.txt`, coche **Détecter avec M0**, puis choisis le fichier avec **Poids M0…**. Les images annotées s’ouvrent dans une galerie locale. [Fiche du modèle](docs/model.md)
 
-**Analyser ses propres images.** Dans l’application, choisir **Dossier d’images local**, puis **Parcourir…**. Le contrôle fonctionne avec des images sans annotations et peut produire un CSV des fichiers sans doublons exacts. Les modes Colab se trouvent dans **Options avancées**.
+## Accès aux données et aux poids
 
-### Évaluer M0 sur 30 images annotées
+Je peux fournir **les poids entraînés de M0 et la base TORSO-21 finale préparée pour le projet** sur demande. [Me contacter via GitHub](https://github.com/iselinecastel-source)
 
-Dans **Démo TORSO-21**, cocher **Tester M0 sur 30 images**, sélectionner les poids M0 puis cliquer sur **Lancer**. Le test utilise directement le modèle déjà entraîné et compare ses prédictions aux annotations de 30 images du vrai jeu de test de M0. Le rapport affiche la précision, le rappel et la mAP sur cet échantillon.
-
-## Tester M0 sur un dossier d’images
-
-Installer les dépendances de la démo, puis ouvrir l’application. Choisir **Dossier d’images local → Parcourir…**, sélectionner le dossier et cocher **Détecter avec M0**. Télécharger `M0.pt` depuis la release, le sélectionner avec **Poids M0…**, puis cliquer sur **Lancer**. Tu peux aussi placer le fichier dans `models/M0.pt` pour qu’il soit sélectionné à l’ouverture.
-
-M0 est déjà entraîné et applique ses prédictions directement sur CPU. Le navigateur ouvre une galerie avec les boîtes et les scores. La démo TORSO-21 reste accessible pour essayer le mini-entraînement.
-
-[Télécharger M0.pt](https://github.com/iselinecastel-source/robocup-vision/releases/download/m0-v1/M0.pt) · [Fiche du modèle](docs/model.md)
-
-## Accès aux données
-
-La démo fonctionne sans demander d’accès à mes fichiers. Pour reproduire les expériences, vous pouvez télécharger [TORSO-21 auprès des Hamburg Bit-Bots](https://github.com/bit-bots/TORSO_21_dataset) et suivre le [guide de préparation](docs/data.fr.md).
-
-Pour demander l’accès à l’intégralité du jeu de données préparé pour le projet, vous pouvez me contacter via [mon profil GitHub](https://github.com/iselinecastel-source).
+Pour reprendre la préparation à partir des données d’origine, les Hamburg Bit-Bots proposent le téléchargement de TORSO-21. [Jeu de données officiel](https://github.com/bit-bots/TORSO_21_dataset) · [Guide de préparation](docs/data.fr.md)
 
 ## Explorer le code
 
@@ -84,4 +70,4 @@ Projet réalisé par [Iseline Castel](https://github.com/iselinecastel-source) d
 
 ## Licence
 
-Le code et les poids de M0 sont publiés sous [AGPL-3.0](LICENSE). Les images et annotations TORSO-21 incluses conservent leur [licence MIT](demo_images/torso21/LICENSE).
+Le code est publié sous [AGPL-3.0](LICENSE). Les images et annotations TORSO-21 incluses conservent leur [licence MIT](demo_images/torso21/LICENSE).

@@ -13,9 +13,7 @@ from data_control.main import main as control
 from data_cleaning.main import main as clean
 from data_preparation.main import main as prepare
 
-SOURCES = [
-    "Démo TORSO-21 · 30 images tirées parmi 120",
-    "Dossier d’images · sans analyse des annotations",
+ADVANCED_SOURCES = [
     "TORSO-21 complet · 15 464 images brutes · Drive + Colab",
     "TORSO-21 · analyse des empreintes Drive",
     "TORSO-21 préparé · entraînement via archives privées · Colab GPU",
@@ -31,14 +29,6 @@ ACTIONS = [
 
 
 def run(source, folder, stage, lang="fr", output=None, weights=None):
-    if source == 0:
-        if weights is not None:
-            from m0_test_sample import run as test_m0
-
-            return test_m0(weights, lang)
-        from torso_demo import run as run_torso_demo
-
-        return run_torso_demo(output=output, lang=lang, stage=stage)
     if source == 1 and stage == 3:
         raise ValueError("La préparation YOLO nécessite les annotations TORSO-21.")
     args = ["--lang", lang]
@@ -120,14 +110,14 @@ def window():
         anchor="w"
     )
     label("Source des images")
-    mode = tk.IntVar(value=0)
-    for value, name in enumerate(("Démo TORSO-21", "Dossier d’images local", "Options avancées")):
+    mode = tk.IntVar(value=1)
+    for value, name in ((1, "Dossier d’images local"), (2, "Options avancées")):
         ttk.Radiobutton(
             panel, text=name, variable=mode, value=value,
             command=lambda: refresh(),
         ).pack(anchor="w", pady=2)
 
-    source = choice(SOURCES[2:])
+    source = choice(ADVANCED_SOURCES)
     line = ttk.Frame(panel)
 
     def source_kind():
@@ -165,7 +155,7 @@ def window():
         check.pack(anchor="w", pady=2)
         checks.append(check)
 
-    from predict_m0 import DEFAULT_WEIGHTS, MODEL_RELEASE
+    from predict_m0 import DEFAULT_WEIGHTS
 
     detect = tk.BooleanVar()
     detect_check = ttk.Checkbutton(panel, text="Détecter avec M0", variable=detect)
@@ -182,14 +172,8 @@ def window():
 
     ttk.Entry(model_line, textvariable=weights_path, width=28).pack(side="left", fill="x", expand=True)
     ttk.Button(model_line, text="Poids M0…", command=choose_weights).pack(side="left", padx=4)
-    ttk.Button(model_line, text="Télécharger M0", command=lambda: webbrowser.open(MODEL_RELEASE)).pack(side="right")
 
     def show_model_options():
-        if source_kind() == 0:
-            testing = detect.get()
-            for check, flag in zip(checks, selected):
-                check.configure(state="disabled" if testing else "normal")
-                flag.set(not testing)
         if detect.get():
             model_line.pack(fill="x", after=detect_check, pady=(4, 0))
         else:
@@ -214,7 +198,6 @@ def window():
             line.pack_forget()
 
         action_sets = {
-            0: ACTIONS,
             1: [ACTIONS[0], "Sélectionner les images uniques (CSV)"],
             2: ACTIONS[:3] + ["Entraîner et tester sur Colab GPU"],
             3: ["Analyser les annotations, dHash et répartitions"],
@@ -224,7 +207,6 @@ def window():
                 "Recalculer aussi YOEO Bit-Bots"],
         }
         hints = {
-            0: "Chaque lancement tire 30 images et génère les rapports des étapes cochées.",
             1: "Le contrôle parcourt aussi les sous-dossiers. La sélection CSV écarte les doublons exacts sans déplacer les images.",
             2: "Le notebook utilise ton Drive sur Colab. La dernière étape lance l’entraînement sur GPU.",
             3: "L’analyse réutilise les empreintes déjà calculées et génère un rapport local.",
@@ -236,7 +218,7 @@ def window():
             check.pack_forget()
         previous = actions_heading
         for i, check in enumerate(checks):
-            selected[i].set(i < len(action_sets[kind]) if kind == 0 else i == 0)
+            selected[i].set(i == 0)
             if i < len(action_sets[kind]):
                 check.configure(text=action_sets[kind][i], state="normal")
                 check.pack(anchor="w", pady=2, after=previous)
@@ -244,11 +226,7 @@ def window():
         detect.set(False)
         detect_check.pack_forget()
         model_line.pack_forget()
-        if kind in (0, 1):
-            detect_check.configure(text=(
-                "Tester M0 sur 30 images · sans entraînement"
-                if kind == 0 else "Détecter avec M0"
-            ))
+        if kind == 1:
             detect_check.pack(anchor="w", pady=2, after=previous)
         hint.set(hints[kind])
 
@@ -259,7 +237,7 @@ def window():
     def start():
         kind = source_kind()
         stage = sum(flag.get() for flag in selected)
-        use_m0 = kind in (0, 1) and detect.get()
+        use_m0 = kind == 1 and detect.get()
         if not stage and not use_m0:
             messagebox.showinfo("Actions", "Coche au moins une action.")
             return

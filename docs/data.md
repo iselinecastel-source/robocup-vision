@@ -2,12 +2,12 @@
 
 [Français](data.fr.md) · [Back to the project](../README.md)
 
-The demo uses the 120 TORSO-21 images included in this repository. To try the image audit on real robot footage, start with the original test subset. The [Hamburg Bit-Bots repository](https://github.com/bit-bots/TORSO_21_dataset#download-dataset-and-labels) contains the download script. The images and annotations are hosted on the [Bit-Bots data server](https://data.bit-bots.de/TORSO-21/).
+To try the image audit on real robot footage, start with the original test subset. The [Hamburg Bit-Bots repository](https://github.com/bit-bots/TORSO_21_dataset#download-dataset-and-labels) contains the download script. The images and annotations are hosted on the [Bit-Bots data server](https://data.bit-bots.de/TORSO-21/).
 
 ## Try real images
 
 1. Download [reality/test.zip](https://data.bit-bots.de/TORSO-21/reality/test.zip) and extract it outside this project. Allow space for both the ZIP and the extracted files.
-2. Follow the [setup instructions](../README.md#run-the-demo) and launch `python main.py` from the `robocup-vision` directory.
+2. Follow the [setup instructions](../README.md#run-the-application) and launch `python main.py` from the `robocup-vision` directory.
 3. Choose **Dossier d’images local**, click **Parcourir…** and select the extracted `test/images` folder. This avoids including segmentation masks.
 4. Select **Contrôler les données** and click **Lancer**. To export a list of unique readable files, also check **Sélectionner les images uniques (CSV)**. Reports appear under `results/`. This mode checks images only and leaves the originals untouched.
 

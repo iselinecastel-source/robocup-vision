@@ -2,12 +2,12 @@
 
 [English](data.md) · [Retour au projet](../README.fr.md)
 
-La démo utilise les 120 images TORSO-21 incluses dans le dépôt. Pour essayer le contrôle sur de vraies images, je conseille de commencer par le jeu de test d’origine. Les Hamburg Bit-Bots fournissent le script sur [leur dépôt GitHub](https://github.com/bit-bots/TORSO_21_dataset#download-dataset-and-labels) et les images annotées sur [leur serveur](https://data.bit-bots.de/TORSO-21/).
+Pour essayer le contrôle sur de vraies images, je conseille de commencer par le jeu de test d’origine. Les Hamburg Bit-Bots fournissent le script sur [leur dépôt GitHub](https://github.com/bit-bots/TORSO_21_dataset#download-dataset-and-labels) et les images annotées sur [leur serveur](https://data.bit-bots.de/TORSO-21/).
 
 ## Essayer le contrôle sur des images réelles
 
 1. Télécharger [reality/test.zip](https://data.bit-bots.de/TORSO-21/reality/test.zip) et extraire l’archive en dehors du projet. Prévoir de la place pour le ZIP et les fichiers extraits.
-2. Suivre les [instructions d’installation](../README.fr.md#lancer-la-démo), puis lancer `python main.py` depuis le dossier `robocup-vision`.
+2. Suivre les [instructions d’installation](../README.fr.md#utiliser-lapplication), puis lancer `python main.py` depuis le dossier `robocup-vision`.
 3. Choisir **Dossier d’images local**, cliquer sur **Parcourir…** et sélectionner le dossier extrait `test/images`. Cela évite d’inclure les masques de segmentation.
 4. Cocher **Contrôler les données** et cliquer sur **Lancer**. Pour obtenir la liste des fichiers lisibles sans doublons exacts, cocher aussi **Sélectionner les images uniques (CSV)**. Le programme conserve les originaux et enregistre les rapports dans `results/`. Ce mode ne lit pas les annotations.
 

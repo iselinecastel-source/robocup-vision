@@ -41,7 +41,7 @@ def run(weights, lang="fr"):
     if not weights.is_file():
         raise FileNotFoundError(weights)
     if hashlib.sha256(weights.read_bytes()).hexdigest() != M0_SHA256:
-        raise ValueError("Pour ce test, sélectionne les poids M0.pt de la release m0-v1.")
+        raise ValueError("Pour ce test, sélectionne les poids originaux M0.pt.")
     selected = held_out_images()
     target_size = len(selected)
 

@@ -2,10 +2,10 @@
 
 **Author** · Iseline Castel, ÉTS Montréal, Naova Vision Team
 
-M0 is a YOLO26s detector fine-tuned from Ultralytics COCO weights for six classes: ball, robot, goalpost and L, T and X field intersections. The release contains the original selected checkpoint from epoch 26 of the SYS819 project.
+M0 is a YOLO26s detector fine-tuned from Ultralytics COCO weights for six classes: ball, robot, goalpost and L, T and X field intersections. I selected the checkpoint from epoch 26 of the SYS819 project.
 
-- [Download M0.pt](https://github.com/iselinecastel-source/robocup-vision/releases/download/m0-v1/M0.pt) (60.2 MB)
-- [Run on a local image folder](../README.md#run-m0-on-your-own-images)
+- The trained weights and final prepared dataset are available on request. [Contact Iseline on GitHub](https://github.com/iselinecastel-source)
+- [Run on a local image folder](../README.md#run-the-application)
 - [Training and data preparation](data.md)
 - [Results and evaluation protocol](experiments/README.md)
 - [AGPL-3.0 license](../LICENSE) · [Ultralytics YOLO](https://github.com/ultralytics/ultralytics) · [TORSO-21](https://github.com/bit-bots/TORSO_21_dataset)

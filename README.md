@@ -2,6 +2,8 @@
 
 **Object detection for Naova’s humanoid soccer robots** · [Français](README.fr.md) · [Experiments](docs/experiments/README.md) · [English paper (PDF)](docs/paper/report-en.pdf) · [English summary](docs/paper/report-en.md) · [Original report in French (PDF)](docs/paper/rapport-final-fr.pdf)
 
+Course project for **SYS819 – Deep Learning** at ÉTS Montréal, carried out in connection with Naova’s vision team.
+
 Naova is a student robotics club at ÉTS Montréal whose humanoid robots play soccer at RoboCup. When I joined the vision team, the club was moving from the NAO V6 to the Booster K1. Without access to the factory detector’s weights, we couldn’t fine-tune it on our own footage.
 
 I trained **M0**, a YOLO26s detector the club can adapt. This photo shows all six classes I selected for the project.
@@ -41,38 +43,22 @@ Both models found nearly the same number of balls on the upper camera. On the lo
 
 [Explore all three experiments, class-level results and limitations](docs/experiments/README.md)
 
-## Run the demo
-
-The repository includes **120 annotated images** from the real TORSO-21 test set. Each run draws 30 images uniformly without replacement. Different runs may share some images. The demo checks the labels, excludes exact duplicates, keeps related frames together when splitting the data and trains and tests a small model on CPU. The demo starts from YOLO26s pretrained on COCO, fine-tunes it on the small TORSO-21 training split for one epoch and evaluates the resulting weights on the held-out test images.
+## Run the application
 
 ```bash
-python -m pip install -r requirements-mini.txt
+python -m pip install -r requirements.txt
 python main.py
 ```
 
-Choose **Démo TORSO-21** and click **Lancer**. All four steps are selected by default. The overview opens at the end and links to the reports from the selected steps. Each run writes the sampled filenames and HTML reports to a new folder under `results/demo_torso21/`. The first training run may download the public COCO-pretrained YOLO26s weights. You can also run `python src/torso_demo.py --lang en`.
+Choose **Dossier d’images local → Parcourir…** (local image folder → Browse) to audit a folder and find exact duplicates. The app can export a CSV selection and preserves the original files. The full Colab workflows are under **Options avancées**.
 
-Images and annotations by Hamburg Bit-Bots, under the MIT license. [Source project](https://github.com/bit-bots/TORSO_21_dataset) · [License](demo_images/torso21/LICENSE) · [Citation](demo_images/torso21/CITATION.cff)
+If you have received the M0 weights, install `requirements-mini.txt`, check **Détecter avec M0** and select the file using **Poids M0…**. Annotated images open in a local gallery. [Model card](docs/model.md)
 
-**Audit your own images.** Choose **Dossier d’images local** (local image folder), then **Parcourir…** (Browse). The audit accepts unannotated images and can export a CSV excluding exact duplicates. The Colab workflows are under **Options avancées**.
+## Data and model access
 
-### Evaluate M0 on 30 annotated images
+I can provide **the trained M0 weights and the final TORSO-21 dataset prepared for this project** upon request. [Contact me on GitHub](https://github.com/iselinecastel-source)
 
-In **Démo TORSO-21**, select **Tester M0 sur 30 images**, choose the M0 weights and click **Lancer**. The app evaluates the trained model on 30 annotated images from its held-out TORSO-21 test split. The report shows precision, recall and mAP for that sample.
-
-## Run M0 on your own images
-
-Install the demo dependencies and open the app. Choose **Dossier d’images local → Parcourir…** (local image folder → Browse), select a folder and check **Détecter avec M0**. Download `M0.pt` from the release, select it using **Poids M0…**, then click **Lancer**. Placing the file in `models/M0.pt` selects it automatically when the app opens.
-
-M0 is already trained and runs inference on CPU. The browser displays a gallery with bounding boxes and confidence scores. The TORSO-21 demo remains available for trying the mini-training workflow.
-
-[Download M0.pt](https://github.com/iselinecastel-source/robocup-vision/releases/download/m0-v1/M0.pt) · [Model card](docs/model.md)
-
-## Data access
-
-The demo requires no access to my files. To reproduce the experiments, download [TORSO-21 from Hamburg Bit-Bots](https://github.com/bit-bots/TORSO_21_dataset) and follow the [setup guide](docs/data.md).
-
-To request access to the full prepared project dataset, contact me through [my GitHub profile](https://github.com/iselinecastel-source).
+To rebuild the dataset from the original files, download TORSO-21 from Hamburg Bit-Bots. [Official dataset](https://github.com/bit-bots/TORSO_21_dataset) · [Setup guide](docs/data.md)
 
 ## Explore the code
 
@@ -101,4 +87,4 @@ Independent student project by [Iseline Castel](https://github.com/iselinecastel
 
 ## License
 
-The code and M0 weights are released under the [AGPL-3.0](LICENSE). The bundled TORSO-21 images and annotations retain their [MIT license](demo_images/torso21/LICENSE).
+The code is released under the [AGPL-3.0](LICENSE). The bundled TORSO-21 images and annotations retain their [MIT license](demo_images/torso21/LICENSE).

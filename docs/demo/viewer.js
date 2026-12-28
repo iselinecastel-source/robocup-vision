@@ -9,7 +9,8 @@ const text = english ? {
   random: "Random image",
   "prediction-label": "M0 predictions",
   "reference-label": "Reference labels",
-  provenance: "Predictions computed with the released M0 weights at confidence 0.25. Images and labels by Hamburg Bit-Bots.",
+  model: "M0 model card",
+  provenance: "Predictions computed with the trained M0 weights at confidence 0.25. Images and labels by Hamburg Bit-Bots.",
   loading: "Loading…",
   failed: "The image could not be loaded. Try another one.",
   initialError: "Unable to load the test images. Reload the page to try again.",
@@ -25,7 +26,7 @@ const text = english ? {
 
 if (english) {
   document.documentElement.lang = "en";
-  for (const id of ["back", "title", "intro", "random", "prediction-label", "reference-label", "provenance"]) {
+  for (const id of ["back", "title", "intro", "random", "prediction-label", "reference-label", "provenance", "model"]) {
     $(id).textContent = text[id];
   }
   $("back").href = "https://github.com/iselinecastel-source/robocup-vision";

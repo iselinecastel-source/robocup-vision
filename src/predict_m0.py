@@ -7,7 +7,6 @@ from PIL import Image, ImageOps
 
 from common import CLASSES, ROOT
 
-MODEL_RELEASE = "https://github.com/iselinecastel-source/robocup-vision/releases/tag/m0-v1"
 DEFAULT_WEIGHTS = ROOT / "models/M0.pt"
 IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png", ".bmp", ".webp", ".tif", ".tiff"}
 
