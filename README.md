@@ -10,7 +10,7 @@ I trained **M0**, a YOLO26s detector the club can adapt. This photo shows all si
 
 *M0 predictions on a photo of B-Human vs. UT Austin at RoboCup 2016. [Original photo by ubahnverleih](https://commons.wikimedia.org/wiki/File%3ARoboCup_2016_Leipzig_-_Standard_Platform_League_%2839%29.jpg) · [CC0](https://creativecommons.org/publicdomain/zero/1.0/).*
 
-**[Explore M0 detections](https://iselinecastel-source.github.io/robocup-vision/demo/?lang=en)**
+The viewer lets you draw one of 30 held-out TORSO-21 images at random and compare M0’s predictions with the reference annotations. **[Explore M0 detections](https://iselinecastel-source.github.io/robocup-vision/demo/?lang=en)**
 
 ## Cleaning and preparing the data
 

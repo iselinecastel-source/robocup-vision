@@ -10,7 +10,7 @@ J’ai entraîné **M0**, un modèle YOLO26s que le club pourra adapter à ses b
 
 *Prédictions de M0 sur une photo du match B-Human contre UT Austin à la RoboCup 2016. [Photo originale de ubahnverleih](https://commons.wikimedia.org/wiki/File%3ARoboCup_2016_Leipzig_-_Standard_Platform_League_%2839%29.jpg) · [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.fr).*
 
-**[Explorer les détections de M0](https://iselinecastel-source.github.io/robocup-vision/demo/?lang=fr)**
+La visionneuse permet de tirer au hasard une des 30 images du jeu de test TORSO-21 et de comparer les prédictions de M0 aux annotations de référence. **[Explorer les détections de M0](https://iselinecastel-source.github.io/robocup-vision/demo/?lang=fr)**
 
 ## Nettoyage et préparation des données
 
