@@ -57,6 +57,10 @@ Images et annotations de Hamburg Bit-Bots, sous licence MIT. [Projet source](htt
 
 **Analyser ses propres images.** Dans l’application, choisir **Dossier d’images local**, puis **Parcourir…**. Le contrôle fonctionne avec des images sans annotations et peut produire un CSV des fichiers sans doublons exacts. Les modes Colab se trouvent dans **Options avancées**.
 
+### Évaluer M0 sur 30 images annotées
+
+Dans **Démo TORSO-21**, cocher **Tester M0 sur 30 images**, sélectionner les poids M0 puis cliquer sur **Lancer**. Le test utilise directement le modèle déjà entraîné et compare ses prédictions aux annotations de 30 images du vrai jeu de test de M0. Le rapport affiche la précision, le rappel et la mAP sur cet échantillon.
+
 ## Tester M0 sur un dossier d’images
 
 Installer les dépendances de la démo, puis ouvrir l’application. Choisir **Dossier d’images local → Parcourir…**, sélectionner le dossier et cocher **Détecter avec M0**. Télécharger `M0.pt` depuis la release, le sélectionner avec **Poids M0…**, puis cliquer sur **Lancer**. Tu peux aussi placer le fichier dans `models/M0.pt` pour qu’il soit sélectionné à l’ouverture.

@@ -19,7 +19,7 @@ def save(path, rows):
         writer.writerows(rows)
 
 
-def report(folder, lang="fr", comparison=False, mini=False, historical=True):
+def report(folder, lang="fr", comparison=False, mini=False, historical=True, sample_size=None):
     en = lang == "en"
     names = (
         ["Precision", "Recall", "mAP50", "mAP50–95"]
@@ -50,6 +50,16 @@ def report(folder, lang="fr", comparison=False, mini=False, historical=True):
                 else "1 539 images de test · 6 classes"
             )
         )
+    if sample_size is not None:
+        title = f"M0 · {sample_size} images"
+        note = (
+            f"CPU evaluation of the trained M0 model on {sample_size} held-out TORSO-21 images. "
+            "Scores describe this sample."
+            if en
+            else f"M0 déjà entraîné · Évaluation sur CPU sur {sample_size} images réservées au test de TORSO-21. "
+            "Les scores portent sur cet échantillon."
+        )
+
     overall = read(folder / summary)
     rows = read(folder / detail)
     if comparison:
@@ -132,16 +142,9 @@ def report(folder, lang="fr", comparison=False, mini=False, historical=True):
         page = page.replace(
             "<h2>", chart + '<p><a href="comparison.svg">SVG</a></p><h2>'
         )
-    if mini:
-        page += (
-            "<p>"
-            + (
-                "No X-Intersection labels in the test sample."
-                if en
-                else "Aucune annotation X-Intersection dans les six images de test."
-            )
-            + "</p>"
-        )
+    if sample_size is not None:
+        label = "Test image list" if en else "Liste des images de test"
+        page += f'<p><a href="images_test.txt">{label}</a></p>'
     for image in ["confusion_matrix_normalized.png", "val_batch0_pred.jpg"]:
         if (folder / image).exists():
             page += f'<img src="{image}" alt="{image}">'
@@ -150,14 +153,14 @@ def report(folder, lang="fr", comparison=False, mini=False, historical=True):
     return dest
 
 
-def evaluate(weights, dataset, out, lang, mini=False):
+def evaluate(weights, dataset, out, lang, mini=False, sample_size=None):
     from ultralytics import YOLO
 
     model = YOLO(str(weights))
     result = model.val(
         data=str(dataset),
         split="test",
-        device="cpu" if mini else 0,
+        device="cpu" if mini or sample_size is not None else 0,
         batch=2 if mini else 8,
         imgsz=320 if mini else 640,
         workers=0,
@@ -183,4 +186,4 @@ def evaluate(weights, dataset, out, lang, mini=False):
             )
         ],
     )
-    return report(out, lang, mini=mini, historical=False)
+    return report(out, lang, mini=mini, historical=False, sample_size=sample_size)

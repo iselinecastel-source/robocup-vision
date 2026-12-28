@@ -32,6 +32,10 @@ ACTIONS = [
 
 def run(source, folder, stage, lang="fr", output=None, weights=None):
     if source == 0:
+        if weights is not None:
+            from m0_test_sample import run as test_m0
+
+            return test_m0(weights, lang)
         from torso_demo import run as run_torso_demo
 
         return run_torso_demo(output=output, lang=lang, stage=stage)
@@ -181,6 +185,11 @@ def window():
     ttk.Button(model_line, text="Télécharger M0", command=lambda: webbrowser.open(MODEL_RELEASE)).pack(side="right")
 
     def show_model_options():
+        if source_kind() == 0:
+            testing = detect.get()
+            for check, flag in zip(checks, selected):
+                check.configure(state="disabled" if testing else "normal")
+                flag.set(not testing)
         if detect.get():
             model_line.pack(fill="x", after=detect_check, pady=(4, 0))
         else:
@@ -229,13 +238,17 @@ def window():
         for i, check in enumerate(checks):
             selected[i].set(i < len(action_sets[kind]) if kind == 0 else i == 0)
             if i < len(action_sets[kind]):
-                check.configure(text=action_sets[kind][i])
+                check.configure(text=action_sets[kind][i], state="normal")
                 check.pack(anchor="w", pady=2, after=previous)
                 previous = check
         detect.set(False)
         detect_check.pack_forget()
         model_line.pack_forget()
-        if kind == 1:
+        if kind in (0, 1):
+            detect_check.configure(text=(
+                "Tester M0 sur 30 images · sans entraînement"
+                if kind == 0 else "Détecter avec M0"
+            ))
             detect_check.pack(anchor="w", pady=2, after=previous)
         hint.set(hints[kind])
 
@@ -246,7 +259,7 @@ def window():
     def start():
         kind = source_kind()
         stage = sum(flag.get() for flag in selected)
-        use_m0 = kind == 1 and detect.get()
+        use_m0 = kind in (0, 1) and detect.get()
         if not stage and not use_m0:
             messagebox.showinfo("Actions", "Coche au moins une action.")
             return

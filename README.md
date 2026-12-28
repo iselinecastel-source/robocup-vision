@@ -57,6 +57,10 @@ Images and annotations by Hamburg Bit-Bots, under the MIT license. [Source proje
 
 **Audit your own images.** Choose **Dossier d’images local** (local image folder), then **Parcourir…** (Browse). The audit accepts unannotated images and can export a CSV excluding exact duplicates. The Colab workflows are under **Options avancées**.
 
+### Evaluate M0 on 30 annotated images
+
+In **Démo TORSO-21**, select **Tester M0 sur 30 images**, choose the M0 weights and click **Lancer**. The app evaluates the trained model on 30 annotated images from its held-out TORSO-21 test split. The report shows precision, recall and mAP for that sample.
+
 ## Run M0 on your own images
 
 Install the demo dependencies and open the app. Choose **Dossier d’images local → Parcourir…** (local image folder → Browse), select a folder and check **Détecter avec M0**. Download `M0.pt` from the release, select it using **Poids M0…**, then click **Lancer**. Placing the file in `models/M0.pt` selects it automatically when the app opens.

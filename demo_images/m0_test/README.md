@@ -1,0 +1,1 @@
+Supplemental TORSO-21 images for the 30-image M0 test. Combined with 12 held-out images already in the demo pool. Images and labels by Hamburg Bit-Bots, under the [MIT license](../torso21/LICENSE). See [dataset citation](../torso21/CITATION.cff).
