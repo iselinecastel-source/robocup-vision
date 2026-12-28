@@ -8,9 +8,6 @@
 
 Click the preview to draw from 30 held-out test images and display M0 predictions or the reference labels.
 
-> **[Run the local demo](#run-the-demo)**
-> Run the cleaning and YOLO preparation pipeline on **30 real TORSO-21 images**. The audit and export run on CPU and produce HTML reports.
-
 Naova is a student robotics club at ÉTS Montréal whose humanoid robots play soccer at RoboCup. When I joined the vision team, the club was moving from the NAO V6 to the Booster K1. Without access to the factory detector’s weights, we couldn’t fine-tune it on our own footage.
 
 I trained **M0**, a YOLO26s detector the club can adapt. This photo shows all six classes I selected for the project.
