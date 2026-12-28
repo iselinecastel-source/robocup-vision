@@ -51,7 +51,7 @@ python -m pip install -r requirements-mini.txt
 python main.py
 ```
 
-Choose **Démo TORSO-21** and click **Lancer**. All four steps are selected by default. Each run writes the sampled filenames and HTML reports to a new folder under `results/demo_torso21/`. The first training run may download the initial YOLO26s weights. You can also run `python src/torso_demo.py --lang en`.
+Choose **Démo TORSO-21** and click **Lancer**. All four steps are selected by default. The overview opens at the end and links to the reports from the selected steps. Each run writes the sampled filenames and HTML reports to a new folder under `results/demo_torso21/`. The first training run may download the initial YOLO26s weights. You can also run `python src/torso_demo.py --lang en`.
 
 Images and annotations by Hamburg Bit-Bots, under the MIT license. [Source project](https://github.com/bit-bots/TORSO_21_dataset) · [License](demo_images/torso21/LICENSE) · [Citation](demo_images/torso21/CITATION.cff)
 

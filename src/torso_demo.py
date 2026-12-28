@@ -18,6 +18,32 @@ from data_preparation.main import main as prepare
 DEMO_POOL = ROOT / "demo_images/torso21"
 
 
+def report_index(out, lang, reports):
+    title = "Rapports de la démo TORSO-21" if lang == "fr" else "TORSO-21 demo reports"
+    links = "\n".join(
+        f'<li><a href="{path.relative_to(out).as_posix()}">{label[lang == "en"]}</a></li>'
+        for label, path in reports
+    )
+    page = f"""<!doctype html>
+<html lang="{lang}">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<style>
+body {{margin: 0; background: #f7f3fa; color: #33214c; font: 16px/1.5 system-ui;}}
+main {{max-width: 640px; margin: 7vh auto; padding: 2rem; background: white; border-top: 4px solid #8655c5;}}
+ol {{padding-left: 1.5rem;}}
+li {{margin: .65rem 0; padding: .3rem .5rem;}}
+a {{color: #702a96;}}
+</style>
+<main><h1>{title}</h1><ol>{links}</ol></main>
+</html>
+"""
+    index = out / "index.html"
+    index.write_text(page, encoding="utf-8")
+    return index
+
+
 def run(test_folder=DEMO_POOL, output=None, lang="fr", stage=4):
     images = test_folder / "images"
     destination = (output or ROOT / "results/demo_torso21").resolve()
@@ -51,8 +77,17 @@ def run(test_folder=DEMO_POOL, output=None, lang="fr", stage=4):
         for args.stage, step in enumerate(steps[:stage], start=1):
             step(args)
 
+    labels = (
+        ("Contrôle des données", "Data audit"),
+        ("Nettoyage", "Cleaning"),
+        ("Préparation YOLO", "YOLO preparation"),
+    )
+    reports = [
+        (label, out / f"{number}.html")
+        for number, label in enumerate(labels[:stage], start=1)
+    ]
     if stage < 4:
-        return out / f"{stage}.html"
+        return report_index(out, lang, reports)
 
     import torch
     from ultralytics import YOLO
@@ -68,7 +103,14 @@ def run(test_folder=DEMO_POOL, output=None, lang="fr", stage=4):
     training = out / "training"
     training.mkdir()
     train(config, training, lang, torch, YOLO, mini=True)
-    return evaluate(training / "weights/best.pt", config, out / "evaluation", lang, mini=True)
+    evaluation = evaluate(
+        training / "weights/best.pt", config, out / "evaluation", lang, mini=True
+    )
+    reports.extend((
+        (("Entraînement", "Training"), training / "04_training.html"),
+        (("Évaluation", "Evaluation"), evaluation),
+    ))
+    return report_index(out, lang, reports)
 
 
 if __name__ == "__main__":

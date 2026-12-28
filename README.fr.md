@@ -51,7 +51,7 @@ python -m pip install -r requirements-mini.txt
 python main.py
 ```
 
-Dans la fenêtre, choisir **Démo TORSO-21** et cliquer sur **Lancer**. Les quatre étapes sont cochées au départ. Chaque lancement crée un dossier dans `results/demo_torso21/` avec la liste des images tirées et les rapports HTML. Le premier entraînement peut télécharger les poids de départ de YOLO26s. La démo fonctionne aussi avec `python src/torso_demo.py`.
+Dans la fenêtre, choisir **Démo TORSO-21** et cliquer sur **Lancer**. Les quatre étapes sont cochées au départ. La page récapitulative s’ouvre à la fin et donne accès aux rapports des étapes cochées. Chaque lancement crée un dossier dans `results/demo_torso21/` avec la liste des images tirées et les rapports HTML. Le premier entraînement peut télécharger les poids de départ de YOLO26s. La démo fonctionne aussi avec `python src/torso_demo.py`.
 
 Images et annotations de Hamburg Bit-Bots, sous licence MIT. [Projet source](https://github.com/bit-bots/TORSO_21_dataset) · [Licence](demo_images/torso21/LICENSE) · [Citation](demo_images/torso21/CITATION.cff)
 
