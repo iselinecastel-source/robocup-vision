@@ -4,7 +4,7 @@
 
 *English edition prepared from the French final project report. The experimental tables, methods and conclusions are retained in a shorter format for publication.*
 
-[French final report](rapport-final-fr.pdf) · [Code and demo](../../README.md) · [Detailed experiments](../experiments/README.md)
+[English PDF](report-en.pdf) · [French final report](rapport-final-fr.pdf) · [Code and demo](../../README.md) · [Detailed experiments](../experiments/README.md)
 
 ## Abstract
 
