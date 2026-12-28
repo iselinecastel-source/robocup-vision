@@ -43,7 +43,7 @@ def build(weights):
                 predicted.boxes.conf.tolist(),
             )
         ]
-        if not preview_saved and len({box[0] for box in boxes}) >= 4:
+        if index == 6:
             preview = Image.fromarray(predicted.plot(line_width=2)[..., ::-1])
             preview.thumbnail((820, 560))
             preview.save(destination / "preview.webp", quality=86)
